@@ -10,7 +10,7 @@ import appCss from '../styles.css?url';
 import { ToastProvider } from '../components/ui/toast';
 import { useState, useEffect } from 'react';
 import { IdentityControl } from '../components/identity-control';
-import { getApiKey, setApiKey, API_BASE } from '../lib/api';
+import { getApiKey, setApiKey, API_BASE, semeApi } from '../lib/api';
 
 export const Route = createRootRoute({
   head: () => ({
@@ -44,6 +44,10 @@ function RootLayout() {
   // read the key after mount.
   const [apiKey, setApiKeyState] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
+  const [apiStatus, setApiStatus] = useState<'checking' | 'online' | 'offline'>('checking');
+  const [chromeCounts, setChromeCounts] = useState<{ memories: number; entities: number } | null>(
+    null,
+  );
   const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   useEffect(() => {
@@ -53,6 +57,43 @@ function RootLayout() {
     window.addEventListener('seme:unauthorized', handler);
     return () => window.removeEventListener('seme:unauthorized', handler);
   }, []);
+
+  useEffect(() => {
+    if (!apiKey) {
+      setApiStatus('checking');
+      setChromeCounts(null);
+      return;
+    }
+
+    let active = true;
+    async function refreshChrome() {
+      setApiStatus((status) => (status === 'online' ? status : 'checking'));
+      try {
+        const [health, mems, ents] = await Promise.all([
+          semeApi.health(),
+          semeApi.memories({ limit: '1' }),
+          semeApi.entities({ limit: '1' }),
+        ]);
+        if (!active) return;
+        setApiStatus(health?.status === 'error' ? 'offline' : 'online');
+        setChromeCounts({
+          memories: typeof mems?.total === 'number' ? mems.total : 0,
+          entities: typeof ents?.total === 'number' ? ents.total : 0,
+        });
+      } catch {
+        if (!active) return;
+        setApiStatus('offline');
+        setChromeCounts(null);
+      }
+    }
+
+    void refreshChrome();
+    const timer = window.setInterval(refreshChrome, 30_000);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, [apiKey]);
 
   if (!ready) {
     return <div className="min-h-screen bg-background" />;
@@ -65,8 +106,8 @@ function RootLayout() {
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-50 h-12 border-b border-border bg-background px-6">
-        <div className="mx-auto flex h-full max-w-7xl items-center justify-between">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex h-full max-w-7xl items-center gap-6">
+          <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="Seme dashboard">
             <img
               src="/logo-mark-black.svg"
               alt=""
@@ -76,8 +117,8 @@ function RootLayout() {
               className="h-[22px] w-[22px] shrink-0"
             />
             <h1 className="font-serif text-xl font-bold">Seme</h1>
-          </div>
-          <nav className="flex gap-1 text-sm">
+          </Link>
+          <nav className="flex min-w-0 gap-1 text-sm">
             {[
               { to: '/', label: 'Dashboard' },
               { to: '/memories', label: 'Memories' },
@@ -96,7 +137,32 @@ function RootLayout() {
               </Link>
             ))}
           </nav>
-          <IdentityControl />
+          <div className="ml-auto flex shrink-0 items-center gap-4">
+            <div
+              className="hidden items-center gap-3 font-mono text-[11px] leading-4 tabular-nums text-muted-foreground lg:flex"
+              aria-live="polite"
+            >
+              <span className="flex items-center gap-1.5">
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    apiStatus === 'online'
+                      ? 'bg-foreground'
+                      : apiStatus === 'offline'
+                        ? 'border border-foreground bg-background'
+                        : 'border border-muted-foreground bg-background'
+                  }`}
+                />
+                {apiStatus === 'online' ? 'API' : apiStatus === 'offline' ? 'API offline' : 'API'}
+              </span>
+              {chromeCounts && (
+                <>
+                  <span>{chromeCounts.memories.toLocaleString('en-US')} memories</span>
+                  <span>{chromeCounts.entities.toLocaleString('en-US')} entities</span>
+                </>
+              )}
+            </div>
+            <IdentityControl />
+          </div>
         </div>
       </header>
       <main

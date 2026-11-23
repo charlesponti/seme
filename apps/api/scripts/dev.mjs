@@ -33,7 +33,8 @@ console.log(`[dev] store: ${storageDir}`);
 
 const child = spawn(process.execPath, ['dist/server.js'], {
   stdio: 'inherit',
-  env: { ...process.env, SEME_STORAGE_DIR: storageDir },
+  // Dev keeps the plain API at the root; the Vite dev server proxies /api to it.
+  env: { ...process.env, SEME_STORAGE_DIR: storageDir, SEME_WEB_DIR: 'off' },
 });
 
 for (const signal of ['SIGINT', 'SIGTERM']) {

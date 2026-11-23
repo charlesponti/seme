@@ -5,3 +5,5 @@ fly.toml
 # Eval runs and baselines live in ~/.hominem/seme.evals.db now. These JSON folders are old copies.
 apps/api/evals/results/
 apps/api/evals/baselines/
+
+apps/api/web

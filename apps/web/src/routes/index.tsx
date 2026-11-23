@@ -71,9 +71,29 @@ function Dashboard() {
   return (
     <div>
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-[24px] font-medium leading-8 tracking-[-0.01em] text-[#171717]">
-          Dashboard
-        </h1>
+        <div>
+          <h1 className="text-[24px] font-medium leading-8 tracking-[-0.01em] text-[#171717]">
+            Dashboard
+          </h1>
+          <p className="mt-0.5 text-[12px] leading-4 text-[#888888]">
+            Memory, entities, and graph activity
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <button
+            type="button"
+            onClick={() => openAdd()}
+            className="h-8 rounded-[6px] border border-[#d4d4d4] bg-white px-3 text-[12px] font-medium text-[#171717] hover:bg-[#f5f5f5]"
+          >
+            Submit memory
+          </button>
+          <Link
+            to="/graph"
+            className="inline-flex h-8 items-center rounded-[6px] border border-[#d4d4d4] bg-white px-3 text-[12px] font-medium text-[#171717] hover:bg-[#f5f5f5]"
+          >
+            Open graph
+          </Link>
+        </div>
       </div>
 
       <div className="mt-6 grid grid-cols-2 border-y border-[#eaeaea] sm:grid-cols-4">
@@ -104,15 +124,6 @@ function Dashboard() {
               <RecentEntities rows={entities} loading={loading} />
             </div>
           </Collapse>
-
-          <div className="mt-8 flex flex-wrap gap-2">
-            <Link
-              to="/graph"
-              className="inline-flex h-8 items-center rounded-[6px] border border-[#d4d4d4] bg-white px-3 text-[12px] font-medium text-[#171717] hover:bg-[#f5f5f5]"
-            >
-              Open graph
-            </Link>
-          </div>
         </>
       )}
 
