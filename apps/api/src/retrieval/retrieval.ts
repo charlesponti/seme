@@ -1,5 +1,6 @@
 // src/retrieval/retrieval.ts — Retrieval (08-retrieval.md, improved)
 
+import { vectorMaxDistance } from '../config.js';
 import { Storage } from '../storage/storage.js';
 import { effectiveConfidence } from '../confidence/confidence.js';
 import { GraphStore } from '../graph/graph-store.js';
@@ -37,6 +38,8 @@ const RRF_K = 60;
 const WEIGHT_VECTOR = 8;
 const WEIGHT_KEYWORD = 0.25;
 const SIGNAL_LIMIT = 30;
+// As-of queries search a bigger slice of the vector index, since the pool includes superseded rows.
+const VEC_LIMIT_HISTORICAL = 300;
 const MAX_RESULTS = 20;
 
 // Question filler that would otherwise "match" half the store.
@@ -109,10 +112,17 @@ export class RetrievalEngine {
     });
 
     // All active memories (with temporal filtering)
+    // Historical (as-of) queries score against what was true on that date, so the pool is every
+    // memory observed by then and still valid then, including ones superseded since. Decay is
+    // measured at that date too, not today.
+    const asOfTs = isHistorical ? timeRangeHint?.asOf || timeRangeHint?.to || now : undefined;
     const fromTs = timeRangeHint?.from;
-    const toTs = timeRangeHint?.to || (timeRangeHint?.historical ? timeRangeHint?.asOf : undefined);
-    let sql = `SELECT * FROM memories WHERE status = 'active'`;
-    const params: any[] = [];
+    const toTs = timeRangeHint?.to;
+    let sql = isHistorical
+      ? `SELECT * FROM memories WHERE status IN ('active', 'superseded')
+           AND observed_at <= ? AND (valid_to IS NULL OR valid_to > ?)`
+      : `SELECT * FROM memories WHERE status = 'active' AND valid_to IS NULL`;
+    const params: any[] = isHistorical ? [asOfTs, asOfTs] : [];
     if (fromTs) {
       sql += ' AND observed_at >= ?';
       params.push(fromTs);
@@ -124,6 +134,7 @@ export class RetrievalEngine {
     const allActive = this.storage.read((db: any) => {
       return db.prepare(sql).all(...params) as any[];
     });
+    const scoredAt = asOfTs || now;
 
     // Hybrid retrieval: each signal produces a ranked list, fused into one relevance score per memory
     const candidateIds = new Set<string>();
@@ -155,19 +166,27 @@ export class RetrievalEngine {
     if (this.embeddingProvider && this.embeddingProvider.dim !== 0) {
       try {
         const queryEmbedding = await this.embeddingProvider.embed(userMessage);
+        // Superseded memories keep their vectors (for as-of queries), so search wider and keep
+        // only ids in the candidate pool. Current-state search would otherwise be crowded out.
+        const vecLimit = isHistorical ? VEC_LIMIT_HISTORICAL : SIGNAL_LIMIT * 3;
         const vecResults = this.storage.read((db: any) => {
           return db
             .prepare(`
             SELECT memory_id, vec_distance_cosine(embedding, ?) as distance
             FROM memories_vec
             ORDER BY distance ASC
-            LIMIT ${SIGNAL_LIMIT}
+            LIMIT ${vecLimit}
           `)
             .all(new Float32Array(queryEmbedding)) as { memory_id: string; distance: number }[];
         });
-        // Only include reasonably similar results (cosine distance < 0.55)
+        const pool = new Set(allActive.map((m) => m.id));
+        // Only include reasonably similar results (SEME_VECTOR_MAX_DISTANCE, default 0.55)
+        const maxDistance = vectorMaxDistance();
         fuse(
-          vecResults.filter((r) => r.distance < 0.55).map((r) => r.memory_id),
+          vecResults
+            .filter((r) => r.distance < maxDistance && pool.has(r.memory_id))
+            .slice(0, SIGNAL_LIMIT)
+            .map((r) => r.memory_id),
           WEIGHT_VECTOR,
         );
       } catch (e) {
@@ -290,41 +309,19 @@ export class RetrievalEngine {
     // Fetch candidate memories
     const candidateMemories = allActive.filter((m) => candidateIds.has(m.id));
 
-    // Filter by relevance floor (effective confidence)
-    const relevantMemories = candidateMemories.filter((m) => {
-      const effConf = effectiveConfidence(m, now);
+    // Filter by relevance floor (effective confidence, measured at the scoring date)
+    const filteredMemories = candidateMemories.filter((m) => {
+      const effConf = effectiveConfidence(m, scoredAt);
       return effConf >= RELEVANCE_FLOOR;
     });
-
-    // Filter by validity: exclude superseded unless historical
-    const filteredMemories = relevantMemories.filter((m) => {
-      if (m.valid_to !== null && !isHistorical) return false;
-      return true;
-    });
-
-    // Historical: include superseded memories
-    if (isHistorical) {
-      const supersededMemories = this.storage.read((db: any) => {
-        return db
-          .prepare(
-            `SELECT * FROM memories WHERE status = 'superseded' ORDER BY superseded_at DESC LIMIT 10`,
-          )
-          .all() as any[];
-      });
-      for (const m of supersededMemories) {
-        if (!filteredMemories.some((fm) => fm.id === m.id)) {
-          filteredMemories.push(m);
-        }
-      }
-    }
 
     // Most relevant first; confidence and reinforcement only break ties
     filteredMemories.sort((a, b) => {
       const relA = relevance.get(a.id) || 0;
       const relB = relevance.get(b.id) || 0;
       if (relB !== relA) return relB - relA;
-      const effA = effectiveConfidence(a, now);
-      const effB = effectiveConfidence(b, now);
+      const effA = effectiveConfidence(a, scoredAt);
+      const effB = effectiveConfidence(b, scoredAt);
       if (effB !== effA) return effB - effA;
       return (b.reinforcement_count || 0) - (a.reinforcement_count || 0);
     });

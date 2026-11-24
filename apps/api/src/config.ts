@@ -87,3 +87,12 @@ export function applyConfigToEnv(
 export function embeddingDim(env: NodeJS.ProcessEnv = process.env): number {
   return parseInt(env.SEME_EMBEDDING_DIM || env.SEME_EMBED_DIM || '1024', 10);
 }
+
+/**
+ * Cosine distance above which a vector hit is ignored. Different embedding
+ * models spread distances differently, so this can be tuned per setup.
+ */
+export function vectorMaxDistance(env: NodeJS.ProcessEnv = process.env): number {
+  const n = Number(env.SEME_VECTOR_MAX_DISTANCE);
+  return Number.isFinite(n) && n > 0 ? n : 0.55;
+}
