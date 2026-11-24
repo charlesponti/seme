@@ -474,9 +474,9 @@ export class Resolver {
             WHERE id = ?
           `).run(validTo, now, newId, targetId);
 
-          // Remove incumbent from FTS and vec
+          // Drop the incumbent from FTS. Its vector stays, so as-of queries can still find what
+          // was true on an earlier date. Current-state search filters superseded rows out.
           db.prepare('DELETE FROM memories_fts WHERE memory_id = ?').run(targetId);
-          db.prepare('DELETE FROM memories_vec WHERE memory_id = ?').run(targetId);
         }
       } else if (decision === 'MERGE' && targetId) {
         // Merge: reinforce incumbent
