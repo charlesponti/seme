@@ -19,6 +19,10 @@ export interface SemeConfig {
   ollamaUrl?: string;
   ollamaEmbedModel?: string;
   extractorModel?: string;
+  /** Where chat completions (extraction, answers) go. Default: follows embedProvider. */
+  llmProvider?: 'ollama' | 'openrouter';
+  /** Ollama chat model used when llmProvider is ollama. */
+  localModel?: string;
   port?: number;
 }
 
@@ -80,6 +84,8 @@ export function applyConfigToEnv(
   set('OLLAMA_URL', config.ollamaUrl);
   set('OLLAMA_EMBED_MODEL', config.ollamaEmbedModel);
   set('SEME_EXTRACTOR_MODEL', config.extractorModel);
+  set('SEME_LLM_PROVIDER', config.llmProvider);
+  set('SEME_LOCAL_MODEL', config.localModel);
   set('PORT', config.port);
 }
 

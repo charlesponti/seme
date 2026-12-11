@@ -152,7 +152,8 @@ export class Storage {
     if (meta) {
       if (parseInt(meta.value) !== this.embeddingDim) {
         throw new Error(
-          `Embedding dimension mismatch: stored=${meta.value}, configured=${this.embeddingDim}`,
+          `Embedding dimension mismatch: this store uses ${meta.value} dimensions but you configured ${this.embeddingDim}. ` +
+            'Set SEME_EMBED_DIM back, or run `seme reembed` to rebuild the embeddings at the new size.',
         );
       }
     } else {

@@ -10,6 +10,7 @@
 //   seme doctor    check that everything works on this machine
 
 import * as fs from 'node:fs';
+import * as os from 'node:os';
 import * as path from 'node:path';
 import * as readline from 'node:readline/promises';
 import {
@@ -18,12 +19,16 @@ import {
   configPath,
   generateApiKey,
   readConfig,
+  embeddingDim,
   resolveStorageDir,
   writeConfig,
   type EmbedProvider,
   type SemeConfig,
 } from './config.js';
 import { findWebDir } from './dashboard.js';
+import { createEmbeddingProvider } from './embeddings/embedding-provider.js';
+import { getVecTableSql } from './schema/schema.js';
+import { DEFAULT_LOCAL_MODEL, llmProvider } from './llm/target.js';
 
 const PKG_NAME = 'seme-memory';
 const OLLAMA_DEFAULT = 'http://localhost:11434';
@@ -40,6 +45,7 @@ Commands:
   key         Print the dashboard login key
   status      Show whether Seme is running and where the data lives
   backup      Copy the database to <data dir>/backups
+  reembed     Rebuild embeddings after switching embedding model or dimension
   doctor      Check this machine is ready
 
 Options:
@@ -52,15 +58,19 @@ function flag(args: string[], name: string): string | undefined {
   return i >= 0 ? args[i + 1] : undefined;
 }
 
-async function ollamaModels(url: string): Promise<string[] | null> {
+async function ollamaTags(url: string): Promise<{ name: string; size: number }[] | null> {
   try {
     const res = await fetch(`${url}/api/tags`, { signal: AbortSignal.timeout(1500) });
     if (!res.ok) return null;
-    const body = (await res.json()) as { models?: { name: string }[] };
-    return (body.models ?? []).map((m) => m.name);
+    const body = (await res.json()) as { models?: { name: string; size?: number }[] };
+    return (body.models ?? []).map((m) => ({ name: m.name, size: m.size ?? 0 }));
   } catch {
     return null;
   }
+}
+
+async function ollamaModels(url: string): Promise<string[] | null> {
+  return (await ollamaTags(url))?.map((m) => m.name) ?? null;
 }
 
 async function ask(rl: readline.Interface, question: string, fallback = ''): Promise<string> {
@@ -118,15 +128,24 @@ async function cmdInit(): Promise<void> {
       if (models && !models.some((m) => m.startsWith(config.ollamaEmbedModel!))) {
         console.log(`  Not pulled yet. Run: ollama pull ${config.ollamaEmbedModel}`);
       }
-      console.log('  Note: extraction (turning text into memories) still uses OpenRouter for now.');
-      const key = await ask(rl, 'OpenRouter API key (Enter to skip):', '');
-      if (key) config.openrouterApiKey = key;
+      config.llmProvider = 'ollama';
+      config.localModel = await ask(
+        rl,
+        'Chat model for extraction:',
+        config.localModel ?? DEFAULT_LOCAL_MODEL,
+      );
+      if (models && !models.some((m) => m.startsWith(config.localModel!))) {
+        console.log(`  Not pulled yet. Run: ollama pull ${config.localModel}`);
+      }
+      console.log('  Fully local: nothing leaves this machine.');
     } else if (choice === '3') {
       config.embedProvider = 'none';
+      config.llmProvider = 'openrouter';
       const key = await ask(rl, 'OpenRouter API key for extraction (Enter to skip):', '');
       if (key) config.openrouterApiKey = key;
     } else {
       config.embedProvider = 'openrouter';
+      config.llmProvider = 'openrouter';
       const key = await ask(rl, 'OpenRouter API key:', config.openrouterApiKey ?? '');
       if (key) config.openrouterApiKey = key;
       else console.log('  No key yet. Add openrouterApiKey to the config before ingesting.');
@@ -228,6 +247,60 @@ async function cmdBackup(): Promise<void> {
   console.log(`Backed up to ${dest}`);
 }
 
+async function cmdReembed(): Promise<void> {
+  const { storageDir } = loadEnv();
+  const dbFile = path.join(storageDir, 'memory.db');
+  if (!fs.existsSync(dbFile)) {
+    console.error(`No database at ${dbFile}.`);
+    process.exit(1);
+  }
+  const dim = embeddingDim();
+  const provider = createEmbeddingProvider();
+  if (provider.dim === 0) {
+    console.error('Embeddings are turned off. Pick a model with `seme init` first.');
+    process.exit(1);
+  }
+  // Prove the model works (and has the right size) before touching anything.
+  await provider.embed('probe');
+
+  console.log('Stop `seme start` before re-embedding. Backing up first...');
+  await cmdBackup();
+
+  const Database = (await import('better-sqlite3')).default;
+  const sqliteVec = await import('sqlite-vec');
+  const db = new Database(dbFile);
+  sqliteVec.load(db);
+  try {
+    const rows = db
+      .prepare(
+        "SELECT id, subject, predicate, value_text FROM memories WHERE status IN ('active', 'superseded')",
+      )
+      .all() as { id: string; subject: string; predicate: string; value_text: string }[];
+    const vectors: Float32Array[] = [];
+    const BATCH = 32;
+    for (let i = 0; i < rows.length; i += BATCH) {
+      const batch = rows.slice(i, i + BATCH);
+      const out = await provider.embedBatch(batch.map((m) => m.value_text));
+      for (const v of out) vectors.push(new Float32Array(v));
+      process.stdout.write(`\rEmbedded ${Math.min(i + BATCH, rows.length)}/${rows.length}`);
+    }
+    if (rows.length) console.log();
+    // Only swap the table once every vector is in hand, so a failure leaves the old one intact.
+    db.transaction(() => {
+      db.exec('DROP TABLE IF EXISTS memories_vec');
+      db.exec(getVecTableSql(dim));
+      const insert = db.prepare('INSERT INTO memories_vec (memory_id, embedding) VALUES (?, ?)');
+      rows.forEach((m, i) => insert.run(m.id, vectors[i]));
+      db.prepare(
+        "INSERT INTO schema_meta (key, value) VALUES ('embedding_dim', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+      ).run(String(dim));
+    })();
+    console.log(`Re-embedded ${rows.length} memories at ${dim} dimensions.`);
+  } finally {
+    db.close();
+  }
+}
+
 async function cmdDoctor(): Promise<void> {
   const { storageDir, config } = loadEnv();
   let failed = false;
@@ -264,13 +337,34 @@ async function cmdDoctor(): Promise<void> {
   check(!!findWebDir(), 'Dashboard build found', 'reinstall; the web build is missing');
 
   const provider = (process.env.SEME_EMBED_PROVIDER || 'auto') as EmbedProvider | 'auto';
-  if (provider === 'ollama') {
+  const chat = llmProvider();
+  if (provider === 'ollama' || chat === 'ollama') {
     const url = process.env.OLLAMA_URL || OLLAMA_DEFAULT;
-    check(
-      (await ollamaModels(url)) !== null,
-      `Ollama reachable (${url})`,
-      'install and start Ollama',
-    );
+    const tags = await ollamaTags(url);
+    const models = tags?.map((m) => m.name) ?? null;
+    check(models !== null, `Ollama reachable (${url})`, 'install and start Ollama');
+    if (tags && chat === 'ollama') {
+      // Chat and embedding models are loaded side by side, so their sizes add up.
+      const used = [process.env.SEME_LOCAL_MODEL || DEFAULT_LOCAL_MODEL]
+        .concat(provider === 'ollama' ? [process.env.OLLAMA_EMBED_MODEL || 'bge-m3'] : [])
+        .map((w) => tags.find((t) => t.name.startsWith(w))?.size ?? 0);
+      const gb = used.reduce((a, b) => a + b, 0) / 1e9;
+      const ramGb = os.totalmem() / 1e9;
+      if (gb > ramGb * 0.6) {
+        console.log(
+          `warn Your models take about ${gb.toFixed(0)}GB of ${ramGb.toFixed(0)}GB RAM together. ` +
+            'Expect swapping. Use a smaller chat model, or turn embeddings off.',
+        );
+      }
+    }
+    if (models && chat === 'ollama') {
+      const want = process.env.SEME_LOCAL_MODEL || DEFAULT_LOCAL_MODEL;
+      check(
+        models.some((m) => m.startsWith(want)),
+        `Chat model ${want} pulled`,
+        `run: ollama pull ${want}`,
+      );
+    }
   }
   if (provider === 'openrouter') {
     check(!!process.env.OPENROUTER_API_KEY, 'OpenRouter key set', 'add it with `seme init`');
@@ -295,6 +389,8 @@ async function main(): Promise<void> {
       return cmdStatus();
     case 'backup':
       return cmdBackup();
+    case 'reembed':
+      return cmdReembed();
     case 'doctor':
       return cmdDoctor();
     case undefined:

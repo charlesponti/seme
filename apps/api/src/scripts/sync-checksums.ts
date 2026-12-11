@@ -4,8 +4,9 @@
 import Database from 'better-sqlite3';
 import { createHash } from 'node:crypto';
 import * as schema from '../schema/schema.js';
+import { resolveStorageDir } from '../config.js';
 
-const DB_PATH = process.env.SEME_DB || `${process.env.HOME}/.hominem/memory.db`;
+const DB_PATH = process.env.SEME_DB || `${resolveStorageDir()}/memory.db`;
 
 const migrations: { version: number; sql: string }[] = [
   { version: 1, sql: schema.SCHEMA_SQL },
@@ -38,8 +39,8 @@ for (const m of migrations) {
 }
 console.log(`Synced ${synced} checksums`);
 
-const remaining = db
-  .prepare('SELECT version FROM schema_migrations ORDER BY version')
-  .all() as { version: number }[];
+const remaining = db.prepare('SELECT version FROM schema_migrations ORDER BY version').all() as {
+  version: number;
+}[];
 console.log('Stored versions now:', remaining.map((r) => r.version).join(', '));
 db.close();

@@ -1,7 +1,8 @@
 // src/resolver/resolver.ts — Resolver (06-resolver.md)
 
 import { Storage } from '../storage/storage.js';
-import { consultModel, loadApiKey } from './model-resolver.js';
+import { consultModel } from './model-resolver.js';
+import { llmAvailable, loadApiKey } from '../llm/target.js';
 import { PromotionManager } from './promotion.js';
 import { uuid, nowUtc, Memory } from '../types/common.js';
 import { ValidationGate, Candidate as VGCandidate } from '../validation/validation-gate.js';
@@ -147,9 +148,8 @@ export class Resolver {
           ruleId = 'rule_9_inference_override';
         } else {
           // Consult model
-          const apiKey = loadApiKey();
-          if (apiKey) {
-            modelDecision = await consultModel(candidate, unresolvedIncumbent, apiKey);
+          if (llmAvailable()) {
+            modelDecision = await consultModel(candidate, unresolvedIncumbent, loadApiKey());
             if (modelDecision) {
               const validDecisions = ['ADD', 'MERGE', 'SUPERSEDE', 'NOOP'];
               if (validDecisions.includes(modelDecision.decision)) {

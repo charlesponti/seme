@@ -3,6 +3,7 @@
 import { Storage } from '../storage/storage.js';
 import { uuid, nowUtc } from '../types/common.js';
 import { SkillRouter } from '../skills/router.js';
+import { llmTarget, loadApiKey } from '../llm/target.js';
 
 export interface EntityMention {
   source_turn_id: string;
@@ -123,21 +124,8 @@ export class EntityExtractor {
     this.storage = storage;
     this.model = model || process.env.SEME_EXTRACTOR_MODEL || 'anthropic/claude-haiku-5.5';
     this.version = `entity-extractor-${this.model}-v1`;
-    this.apiKey = apiKey || this.loadApiKey();
+    this.apiKey = apiKey || loadApiKey();
     this.skills = skills;
-  }
-
-  private loadApiKey(): string {
-    if (process.env.OPENROUTER_API_KEY) return process.env.OPENROUTER_API_KEY;
-    const fs = require('fs');
-    const path = require('path');
-    const localrc = path.join(process.env.HOME || '', '.localrc');
-    if (fs.existsSync(localrc)) {
-      const content = fs.readFileSync(localrc, 'utf8');
-      const match = content.match(/OPENROUTER_API_KEY=(.+)/);
-      if (match) return match[1].trim().replace(/^["']|["']$/g, '');
-    }
-    return '';
   }
 
   async extract(input: {
@@ -181,14 +169,13 @@ export class EntityExtractor {
       const MAX_ATTEMPTS = 4;
       for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
         try {
-          const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+          const target = llmTarget(this.model, this.apiKey);
+          const response = await fetch(target.url, {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${this.apiKey}`,
-            },
+            signal: AbortSignal.timeout(target.timeoutMs),
+            headers: target.headers,
             body: JSON.stringify({
-              model: this.model,
+              model: target.model,
               messages: [
                 { role: 'system', content: this.systemPrompt(input.mode) + guidance },
                 { role: 'user', content: prompt },

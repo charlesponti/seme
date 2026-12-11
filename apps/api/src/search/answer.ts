@@ -1,7 +1,7 @@
 // One-shot "quick answer" for dashboard search: all retrieved memories go to OpenRouter in a single
 // chat-completions request and come back as a short answer grounded only in those memories.
 
-import { loadApiKey } from '../resolver/model-resolver.js';
+import { llmTarget } from '../llm/target.js';
 
 const MAX_MEMORIES = 40;
 const MAX_MEMORY_CHARS = 600;
@@ -31,20 +31,20 @@ export function buildAnswerPrompt(query: string, memories: string[]) {
 }
 
 export async function answerFromMemories(query: string, memories: string[]): Promise<AnswerResult> {
-  const apiKey = loadApiKey();
-  if (!apiKey) throw new AnswerUnavailableError('OPENROUTER_API_KEY is not set');
+  const model = process.env.SEME_ANSWER_MODEL || 'z-ai/glm-5.3-flash';
+  const target = llmTarget(model);
+  if (!target.available) throw new AnswerUnavailableError('OPENROUTER_API_KEY is not set');
   const clean = memories.filter((m) => typeof m === 'string' && m.trim());
   if (!query.trim() || clean.length === 0)
     throw new Error('ERR_VALIDATION: query and memories are required');
 
-  const model = process.env.SEME_ANSWER_MODEL || 'z-ai/glm-5.3-flash';
   const prompt = buildAnswerPrompt(query, clean);
 
-  const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+  const res = await fetch(target.url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+    headers: target.headers,
     body: JSON.stringify({
-      model,
+      model: target.model,
       temperature: 0.2,
       max_tokens: 200,
       messages: [
@@ -58,5 +58,5 @@ export async function answerFromMemories(query: string, memories: string[]): Pro
   const data: any = await res.json();
   const answer = String(data?.choices?.[0]?.message?.content ?? '').trim();
   if (!answer) throw new Error('OpenRouter returned an empty answer');
-  return { answer, model, memories_used: prompt.used };
+  return { answer, model: target.model, memories_used: prompt.used };
 }

@@ -1036,6 +1036,15 @@ export class MemoryService {
           }),
       })
       .then((r) => {
+        if (r.deferred) {
+          const error =
+            r.deferred === 'unavailable'
+              ? 'The model did not answer. Check that Ollama or your OpenRouter key works (run `seme doctor`), then submit again.'
+              : 'The model answered with output Seme could not read. Try a bigger model, then submit again.';
+          this.setIngestProgress(episodeId, { state: 'failed', stage: 'failed', error });
+          console.error(`Extraction deferred for ${episodeId}: ${r.deferred}`);
+          return;
+        }
         this.setIngestProgress(episodeId, {
           state: 'done',
           stage: 'done',
