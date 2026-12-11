@@ -10,7 +10,11 @@ apps/
 └── web/          # TanStack Start web dashboard (React + Tailwind)
 ```
 
-## Quick Start
+## Install and use
+
+Just want to run Seme? `npm install -g seme-memory`, then `seme init` and `seme start`. Full docs in [apps/api/README.md](apps/api/README.md).
+
+## Developing (quick start)
 
 ### 1. Start the API server
 
@@ -36,7 +40,7 @@ Visit http://localhost:5173 in your browser.
 
 ## Environment Variables
 
-- `SEME_STORAGE_DIR` — Storage directory (default: `~/.hominem`)
+- `SEME_STORAGE_DIR` — Storage directory (default: an existing `~/.hominem`, else `~/.seme`)
 - `SEME_API_URL` / `VITE_SEME_API_URL` — API URL for the web app (default: `http://localhost:3000`)
 - `OPENROUTER_API_KEY` — OpenRouter API key for LLM extraction and the quick answer above dashboard search results
 - `SEME_ANSWER_MODEL` — model for the quick answer (default `z-ai/glm-5.3-flash`)

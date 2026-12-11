@@ -7,11 +7,11 @@ import { timingSafeEqual } from 'node:crypto';
 import { MemoryService } from './api/service.js';
 import { uuid } from './types/common.js';
 import { answerFromMemories, AnswerUnavailableError } from './search/answer.js';
+import { resolveStorageDir, embeddingDim } from './config.js';
+import { findWebDir, withDashboard } from './dashboard.js';
 
-const STORAGE_DIR = process.env.SEME_STORAGE_DIR || `${process.env.HOME}/.hominem`;
-const EMBEDDING_DIM = parseInt(
-  process.env.SEME_EMBEDDING_DIM || process.env.SEME_EMBED_DIM || '1024',
-);
+const STORAGE_DIR = resolveStorageDir();
+const EMBEDDING_DIM = embeddingDim();
 
 const service = new MemoryService({ storageDir: STORAGE_DIR, embeddingDim: EMBEDDING_DIM });
 
@@ -1312,9 +1312,17 @@ function parseErrorCode(msg: string): string {
 }
 
 const port = parseInt(process.env.PORT || '3000');
-serve({ fetch: app.fetch, port }, (info) => {
-  console.log(`Seme API server running on http://localhost:${info.port}`);
+// When a built dashboard is next to us, serve it too (API moves under /api).
+// SEME_WEB_DIR=off keeps the plain API, which is what `pnpm dev` + Vite proxy use.
+const webDir = process.env.SEME_WEB_DIR === 'off' ? null : findWebDir();
+const handler = webDir ? withDashboard(app, webDir) : app;
+// SEME_HOST is set by the `seme` CLI to loopback; plain dev keeps its old binding.
+const hostname = process.env.SEME_HOST || undefined;
+
+serve({ fetch: handler.fetch, port, hostname }, (info) => {
+  console.log(`Seme running on http://localhost:${info.port}${webDir ? '' : ' (API only)'}`);
   console.log(`Storage: ${STORAGE_DIR}`);
 });
 
 export { app };
+export type { AppType } from './rpc-types';

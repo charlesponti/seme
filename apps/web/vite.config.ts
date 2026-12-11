@@ -21,7 +21,7 @@ function devApiTarget(): string {
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
-  plugins: [tanstackStart(), viteReact(), tailwindcss()],
+  plugins: [tanstackStart({ spa: { enabled: true } }), viteReact(), tailwindcss()],
   server: {
     proxy: {
       '/api': {
@@ -29,6 +29,12 @@ const config = defineConfig({
         changeOrigin: true,
         secure: false, // portless serves a local CA; dev only
         rewrite: (path) => path.replace(/^\/api/, ''),
+        configure(proxy) {
+          proxy.on('proxyReq', (proxyReq) => {
+            const key = process.env.SEME_API_KEY;
+            if (key) proxyReq.setHeader('Authorization', `Bearer ${key}`);
+          });
+        },
       },
     },
   },

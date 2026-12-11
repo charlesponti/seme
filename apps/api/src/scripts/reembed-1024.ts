@@ -1,8 +1,9 @@
 // Re-embed all memories at 1024 dimensions (Ollama qwen3-embedding:0.6b)
 import Database from 'better-sqlite3';
 import * as sqliteVec from 'sqlite-vec';
+import { resolveStorageDir } from '../config.js';
 
-const DB_PATH = process.env.SEME_DB || `${process.env.HOME}/.hominem/memory.db`;
+const DB_PATH = process.env.SEME_DB || `${resolveStorageDir()}/memory.db`;
 const OLLAMA_URL = process.env.OLLAMA_URL || 'http://localhost:11434';
 const MODEL = process.env.OLLAMA_EMBED_MODEL || 'qwen3-embedding:0.6b';
 const DIM = 1024;
@@ -46,7 +47,7 @@ async function main() {
   // 3. Drop and recreate the vec table at 1024 dims
   db.prepare('DROP TABLE IF EXISTS memories_vec').run();
   db.prepare(
-    `CREATE VIRTUAL TABLE memories_vec USING vec0(memory_id TEXT PRIMARY KEY, embedding FLOAT[${DIM}])`
+    `CREATE VIRTUAL TABLE memories_vec USING vec0(memory_id TEXT PRIMARY KEY, embedding FLOAT[${DIM}])`,
   ).run();
   console.log('✓ Recreated memories_vec at 1024 dims');
 

@@ -1,9 +1,12 @@
 // src/lib/api.ts — Seme API client
 // Dev goes through the Vite proxy (same origin, see vite.config.ts). Prod keeps
 // the build-time URL until the production proxy lands.
-const API_BASE = import.meta.env.DEV
-  ? '/api'
-  : import.meta.env.VITE_SEME_API_URL || 'http://localhost:3000';
+import { hc } from 'hono/client';
+import type { AppType } from '../../../api/src/rpc-types';
+
+// Dev: Vite proxies /api. Packaged: the API process serves this app, so /api is
+// same-origin. VITE_SEME_API_URL still wins for a split deployment.
+const API_BASE = import.meta.env.VITE_SEME_API_URL || '/api';
 
 export const SEME_API_KEY_STORAGE = 'seme_api_key';
 
@@ -31,6 +34,43 @@ export function clearApiKey() {
   }
 }
 
+const rpc = hc<AppType>(API_BASE, {
+  headers: () => {
+    const key = getApiKey();
+    if (!key) return {} as Record<string, string>;
+    return { Authorization: `Bearer ${key}` };
+  },
+});
+
+interface RpcResponse {
+  ok: boolean;
+  status: number;
+  headers: Headers;
+  json: () => Promise<any>;
+  text: () => Promise<string>;
+}
+
+async function rpcJson(response: Promise<RpcResponse>): Promise<any> {
+  const res = await response;
+  if (res.status === 401) {
+    clearApiKey();
+    try {
+      window.dispatchEvent(new Event('seme:unauthorized'));
+    } catch {
+      /* ignore */
+    }
+    throw new Error('Unauthorized');
+  }
+  if (!res.headers.get('content-type')?.includes('application/json')) {
+    const body = await res.text();
+    if (!res.ok) throw new Error(`API request failed (${res.status})`);
+    throw new Error(
+      body.trim() ? 'API returned a non-JSON response' : 'API returned an empty response',
+    );
+  }
+  return res.json();
+}
+
 export async function apiFetch(path: string, options?: RequestInit) {
   const key = getApiKey();
   const headers = new Headers(options?.headers || {});
@@ -49,84 +89,99 @@ export async function apiFetch(path: string, options?: RequestInit) {
     throw new Error('Unauthorized');
   }
 
+  const contentType = res.headers.get('content-type') ?? '';
+  if (!contentType.includes('application/json')) {
+    const body = await res.text();
+    if (!res.ok) throw new Error(`API request failed (${res.status})`);
+    throw new Error(
+      body.trim() ? 'API returned a non-JSON response' : 'API returned an empty response',
+    );
+  }
+
   return res.json();
 }
 
-function qs(params?: Record<string, string>) {
-  return params ? '?' + new URLSearchParams(params).toString() : '';
-}
-
 export const semeApi = {
-  health: () => apiFetch('/health'),
-  memories: (params?: Record<string, string>) => apiFetch('/memories' + qs(params)),
-  entities: (params?: Record<string, string>) => apiFetch('/entities' + qs(params)),
-  entityByName: (name: string) => apiFetch('/entities/name/' + encodeURIComponent(name)),
-  entityProvenance: (id: string) => apiFetch('/entities/' + encodeURIComponent(id) + '/provenance'),
-  relationships: (params?: Record<string, string>) => apiFetch('/relationships' + qs(params)),
+  health: () => rpcJson(rpc.health.$get()),
+  memories: (params?: Record<string, string>) =>
+    rpcJson(rpc.memories.$get({ query: params ?? {} })),
+  entities: (params?: Record<string, string>) =>
+    rpcJson(rpc.entities.$get({ query: params ?? {} })),
+  entityByName: (name: string) => rpcJson(rpc.entities.name[':name'].$get({ param: { name } })),
+  entityProvenance: (id: string) => rpcJson(rpc.entities[':id'].provenance.$get({ param: { id } })),
+  relationships: (params?: Record<string, string>) =>
+    rpcJson(rpc.relationships.$get({ query: params ?? {} })),
   relationshipProvenance: (id: string) =>
-    apiFetch('/relationships/' + encodeURIComponent(id) + '/provenance'),
-  sources: () => apiFetch('/sources'),
-  wiki: (params?: Record<string, string>) => apiFetch('/wiki' + qs(params)),
-  tasks: (params?: Record<string, string>) => apiFetch('/tasks' + qs(params)),
-  profile: () => apiFetch('/profile'),
-  identity: () => apiFetch('/identity'),
+    rpcJson(rpc.relationships[':id'].provenance.$get({ param: { id } })),
+  sources: () => rpcJson(rpc.sources.$get()),
+  wiki: (params?: Record<string, string>) => rpcJson(rpc.wiki.$get({ query: params ?? {} })),
+  tasks: (params?: Record<string, string>) => rpcJson(rpc.tasks.$get({ query: params ?? {} })),
+  profile: () => rpcJson(rpc.profile.$get()),
+  identity: () => rpcJson(rpc.identity.$get()),
   setIdentity: (contentJson: Record<string, unknown>, renderedText: string) =>
-    apiFetch('/identity', {
-      method: 'PUT',
-      body: JSON.stringify({ content_json: contentJson, rendered_text: renderedText }),
-    }),
+    rpcJson(
+      rpc.identity.$put({
+        json: { content_json: contentJson, rendered_text: renderedText },
+      }),
+    ),
 
   // Retrieval
   search: (query: string, opts?: any) =>
-    apiFetch('/graph/search', {
-      method: 'POST',
-      body: JSON.stringify({ user_message: query, ...opts }),
-    }),
+    rpcJson(
+      rpc.graph.search.$post({
+        json: { user_message: query, ...opts },
+      }),
+    ),
   answer: (query: string, memories: string[]) =>
-    apiFetch('/search/answer', {
-      method: 'POST',
-      body: JSON.stringify({ query, memories }),
-    }),
+    rpcJson(rpc.search.answer.$post({ json: { query, memories } })),
   retrieve: (sessionId: string, userMessage: string, hint?: any) =>
-    apiFetch(`/sessions/${encodeURIComponent(sessionId)}/retrieve`, {
-      method: 'POST',
-      body: JSON.stringify({ user_message: userMessage, ...hint }),
-    }),
+    rpcJson(
+      rpc.sessions[':sessionId'].retrieve.$post({
+        param: { sessionId },
+        json: { user_message: userMessage, ...hint },
+      }),
+    ),
 
   // Ingestion
   submitText: (text: string, title?: string) =>
-    apiFetch('/ingest/source', {
-      method: 'POST',
-      body: JSON.stringify({ text, title: title || 'Web Submission', session_id: 'web' }),
-    }),
+    rpcJson(
+      rpc.ingest.source.$post({
+        json: { text, title: title || 'Web Submission', session_id: 'web' },
+      }),
+    ),
   submitUrl: (url: string) =>
-    apiFetch('/ingest/source', {
-      method: 'POST',
-      body: JSON.stringify({ url, session_id: 'web' }),
-    }),
+    rpcJson(rpc.ingest.source.$post({ json: { url, session_id: 'web' } })),
   ingestStatus: (episodeId: string) =>
-    apiFetch('/ingest/episodes/' + encodeURIComponent(episodeId) + '/status'),
+    rpcJson(rpc.ingest.episodes[':id'].status.$get({ param: { id: episodeId } })),
   recordTurn: (sessionId: string, role: string, content: string) =>
-    apiFetch(`/sessions/${encodeURIComponent(sessionId)}/turns`, {
-      method: 'POST',
-      body: JSON.stringify({ role, content }),
-    }),
+    rpcJson(
+      rpc.sessions[':sessionId'].turns.$post({
+        param: { sessionId },
+        json: { role, content },
+      }),
+    ),
   endSession: (sessionId: string) =>
-    apiFetch('/sessions/' + encodeURIComponent(sessionId) + '/end', {
-      method: 'POST',
-      body: JSON.stringify({}),
-    }),
+    rpcJson(rpc.sessions[':sessionId'].end.$post({ param: { sessionId }, json: {} })),
 
   // Graph
-  graphSnapshot: () => apiFetch('/graph/snapshot'),
+  graphSnapshot: () => rpcJson(rpc.graph.snapshot.$get()),
   graphNeighborhood: (entityId: string, depth = 2) =>
-    apiFetch(`/graph/neighborhood/${encodeURIComponent(entityId)}?depth=${depth}`),
+    rpcJson(
+      rpc.graph.neighborhood[':entityId'].$get({
+        param: { entityId },
+        query: { depth: String(depth) },
+      }),
+    ),
   graphPath: (fromId: string, toId: string) =>
-    apiFetch(`/graph/path/${encodeURIComponent(fromId)}/${encodeURIComponent(toId)}`),
+    rpcJson(
+      rpc.graph.path[':from'][':to'].$get({
+        param: { from: fromId, to: toId },
+      }),
+    ),
 
   // Knowledge base
-  lint: () => apiFetch('/kb/lint', { method: 'POST' }),
-  stats: () => apiFetch('/kb/lint', { method: 'POST' }),
+  lint: () => rpcJson(rpc.kb.lint.$post()),
+  stats: () => rpcJson(rpc.kb.lint.$post()),
 };
 
 export { API_BASE };

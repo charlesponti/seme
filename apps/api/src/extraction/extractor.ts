@@ -1,6 +1,7 @@
 // src/extraction/extractor.ts — Candidate extraction (04-extraction.md)
 
 import { Storage } from '../storage/storage.js';
+import { llmTarget, loadApiKey } from '../llm/target.js';
 import { uuid, nowUtc, Turn, Episode, ExtractionMode, SourceType } from '../types/common.js';
 
 export interface ExtractInput {
@@ -56,21 +57,7 @@ export class Extractor {
     this.storage = storage;
     this.model = model || process.env.SEME_EXTRACTOR_MODEL || 'anthropic/claude-haiku-5.5';
     this.version = `extractor-${this.model}-v1`;
-    this.apiKey = apiKey || this.loadApiKey();
-  }
-
-  private loadApiKey(): string {
-    // Check env, then ~/.localrc
-    if (process.env.OPENROUTER_API_KEY) return process.env.OPENROUTER_API_KEY;
-    const fs = require('fs');
-    const path = require('path');
-    const localrc = path.join(process.env.HOME || '', '.localrc');
-    if (fs.existsSync(localrc)) {
-      const content = fs.readFileSync(localrc, 'utf8');
-      const match = content.match(/OPENROUTER_API_KEY=(.+)/);
-      if (match) return match[1].trim().replace(/^["']|["']$/g, '');
-    }
-    return '';
+    this.apiKey = apiKey || loadApiKey();
   }
 
   async extract(input: ExtractInput): Promise<ExtractOutput> {
@@ -86,14 +73,13 @@ export class Extractor {
     const prompt = this.buildPrompt(input);
 
     try {
-      const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      const target = llmTarget(this.model, this.apiKey);
+      const response = await fetch(target.url, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${this.apiKey}`,
-        },
+        signal: AbortSignal.timeout(target.timeoutMs),
+        headers: target.headers,
         body: JSON.stringify({
-          model: this.model,
+          model: target.model,
           messages: [
             {
               role: 'system',

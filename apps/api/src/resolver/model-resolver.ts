@@ -1,5 +1,7 @@
 // src/resolver/model-resolver.ts — Model-second path for unresolved pairs (06 rule 12)
 
+import { llmTarget, loadApiKey } from '../llm/target.js';
+
 export interface ModelResolution {
   decision: 'ADD' | 'MERGE' | 'SUPERSEDE' | 'NOOP';
   rationale: string;
@@ -9,7 +11,7 @@ export async function consultModel(
   candidate: any,
   incumbent: any,
   apiKey: string,
-  model: string = 'anthropic/claude-haiku-5.5'
+  model: string = 'anthropic/claude-haiku-5.5',
 ): Promise<ModelResolution | null> {
   const prompt = `You are a memory resolution system. Given a new candidate memory and an existing incumbent memory, decide what should happen.
 
@@ -33,14 +35,13 @@ CONSTRAINTS:
 Return ONLY valid JSON: {"decision": "ADD|MERGE|SUPERSEDE|NOOP", "rationale": "one line"}`;
 
   try {
-    const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    const target = llmTarget(model, apiKey);
+    const response = await fetch(target.url, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`,
-      },
+      signal: AbortSignal.timeout(target.timeoutMs),
+      headers: target.headers,
       body: JSON.stringify({
-        model,
+        model: target.model,
         messages: [{ role: 'user', content: prompt }],
         temperature: 0.0,
         response_format: { type: 'json_object' },
@@ -66,15 +67,4 @@ Return ONLY valid JSON: {"decision": "ADD|MERGE|SUPERSEDE|NOOP", "rationale": "o
   }
 }
 
-export function loadApiKey(): string {
-  if (process.env.OPENROUTER_API_KEY) return process.env.OPENROUTER_API_KEY;
-  const fs = require('fs');
-  const path = require('path');
-  const localrc = path.join(process.env.HOME || '', '.localrc');
-  if (fs.existsSync(localrc)) {
-    const content = fs.readFileSync(localrc, 'utf8');
-    const match = content.match(/OPENROUTER_API_KEY=(.+)/);
-    if (match) return match[1].trim().replace(/^["']|["']$/g, '');
-  }
-  return '';
-}
+export { loadApiKey };

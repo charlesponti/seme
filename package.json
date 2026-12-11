@@ -2,9 +2,9 @@
   "name": "seme-monorepo",
   "private": true,
   "scripts": {
-    "dev:api": "pnpm --filter seme dev",
+    "dev:api": "pnpm --filter seme-memory dev",
     "dev:web": "pnpm --filter seme-web dev",
-    "build:api": "pnpm --filter seme build",
+    "build:api": "pnpm --filter seme-memory build",
     "build:web": "pnpm --filter seme-web build",
     "build": "pnpm run build:api && pnpm run build:web",
     "lint": "oxlint .",

@@ -22,26 +22,39 @@ export class OllamaEmbeddingProvider implements EmbeddingProvider {
     this.dim = dim;
   }
 
-  async embed(text: string): Promise<number[]> {
+  private async request(input: string | string[]): Promise<number[][]> {
+    // `dimensions` lets Matryoshka models (qwen3-embedding) fit the store's vector size.
     const res = await fetch(`${this.baseUrl}/api/embed`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: this.model, input: text }),
+      body: JSON.stringify({ model: this.model, input, dimensions: this.dim }),
     });
-    if (!res.ok) throw new Error(`Ollama embed failed: ${res.status} ${await res.text()}`);
+    if (!res.ok) {
+      const body = await res.text();
+      if (/exceeds embedding length/.test(body)) {
+        throw new Error(
+          `Embedding model ${this.model} makes vectors smaller than the ${this.dim} this store uses. ` +
+            `Pick a model with at least ${this.dim} dimensions (bge-m3, qwen3-embedding).`,
+        );
+      }
+      throw new Error(`Ollama embed failed: ${res.status} ${body}`);
+    }
     const data = (await res.json()) as { embeddings: number[][] };
-    return data.embeddings[0];
+    const got = data.embeddings[0]?.length;
+    if (got !== undefined && got !== this.dim) {
+      throw new Error(
+        `Embedding model ${this.model} returned ${got} dimensions, but this store uses ${this.dim}.`,
+      );
+    }
+    return data.embeddings;
+  }
+
+  async embed(text: string): Promise<number[]> {
+    return (await this.request(text))[0];
   }
 
   async embedBatch(texts: string[]): Promise<number[][]> {
-    const res = await fetch(`${this.baseUrl}/api/embed`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: this.model, input: texts }),
-    });
-    if (!res.ok) throw new Error(`Ollama embed failed: ${res.status} ${await res.text()}`);
-    const data = (await res.json()) as { embeddings: number[][] };
-    return data.embeddings;
+    return this.request(texts);
   }
 }
 

@@ -112,6 +112,8 @@ export class ExtractionPipeline {
     entities_created: number;
     relationships_created: number;
     created: CreatedItems;
+    /** Set when the model never produced usable output, so nothing was extracted. */
+    deferred?: 'unavailable' | 'invalid_output';
   }> {
     const created: CreatedItems = { memories: [], entities: [], relationships: [] };
     const episode = this.ingest.getEpisode(episodeId);
@@ -188,6 +190,7 @@ export class ExtractionPipeline {
               entities_created: 0,
               relationships_created: 0,
               created,
+              deferred: 'invalid_output',
             };
           }
         } else {
@@ -200,6 +203,7 @@ export class ExtractionPipeline {
             entities_created: 0,
             relationships_created: 0,
             created,
+            deferred: 'unavailable',
           };
         }
       }

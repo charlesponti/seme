@@ -17,11 +17,11 @@ RUN corepack enable
 COPY pnpm-workspace.yaml package.json pnpm-lock.yaml ./
 COPY apps/api/package.json apps/api/
 COPY apps/web/package.json apps/web/
-RUN pnpm install --frozen-lockfile --filter seme...
+RUN pnpm install --frozen-lockfile --filter seme-memory...
 
 COPY apps/api apps/api
-RUN pnpm --filter seme run build \
-  && pnpm --filter seme --prod deploy --legacy /out
+RUN pnpm --filter seme-memory run build \
+  && pnpm --filter seme-memory --prod deploy --legacy /out
 
 FROM node:24-bookworm-slim AS runtime
 WORKDIR /app
