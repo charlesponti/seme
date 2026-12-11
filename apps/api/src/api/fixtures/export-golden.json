@@ -1,0 +1,16 @@
+{
+  "created_at": "<ts>",
+  "export_id": "<id:0>",
+  "memory_count": 2,
+  "tables_included": [
+    "episodes",
+    "healing_log",
+    "identity_core",
+    "memories",
+    "procedural_rules",
+    "profile",
+    "profile_versions",
+    "slot_registry",
+    "turns"
+  ]
+}
