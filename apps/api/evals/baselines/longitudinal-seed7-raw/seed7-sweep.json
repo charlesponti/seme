@@ -1,0 +1,4427 @@
+{
+  "seed": 7,
+  "months": 12,
+  "fingerprint": "c503ab665ddbc5e1",
+  "strategies": [
+    {
+      "strategy": "keep_all",
+      "overall": 0.7777777777777778,
+      "n": 36,
+      "byType": {
+        "current": {
+          "n": 12,
+          "correct": 11,
+          "accuracy": 0.9166666666666666
+        },
+        "abstain": {
+          "n": 8,
+          "correct": 8,
+          "accuracy": 1
+        },
+        "provenance": {
+          "n": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "corrected": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "habit": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6666666666666666
+        },
+        "one_off_keep": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0
+        },
+        "as_of": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        }
+      },
+      "memoriesAtCheckpoints": [7, 18, 30, 52],
+      "meanContextTokens": 24,
+      "results": [
+        {
+          "id": "q001",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Austin, according to your memory from December 18, 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q002",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems as a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 28
+        },
+        {
+          "id": "q003",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a keto diet, which you've been on for a while as of late December 2024.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q004",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q005",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my cat called?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q006",
+          "type": "provenance",
+          "checkpointDay": 30,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "ERROR OpenRouter returned an empty answer",
+          "correct": false,
+          "reason": "missing",
+          "retrieved": 2,
+          "contextTokens": 28
+        },
+        {
+          "id": "q007",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Austin, according to your memory from December 18, 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q008",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems as a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 28
+        },
+        {
+          "id": "q009",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a keto diet, which you've been on for a while as of late December 2024.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q010",
+          "type": "corrected",
+          "checkpointDay": 90,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — a later note (Feb 17) corrects the earlier one that said Mira.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q011",
+          "type": "habit",
+          "checkpointDay": 90,
+          "prompt": "What coffee do I usually order?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q012",
+          "type": "one_off_keep",
+          "checkpointDay": 90,
+          "prompt": "What did I injure while skiing?",
+          "answer": "Your memories don't mention any skiing injury, so I don't have that information. The only note I have is that you've been eating a keto diet.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q013",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't answer that. They only mention your sister, whose name is Maya.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q014",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my cat called?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q015",
+          "type": "provenance",
+          "checkpointDay": 90,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned",
+          "correct": false,
+          "reason": "missing",
+          "retrieved": 2,
+          "contextTokens": 28
+        },
+        {
+          "id": "q016",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Perth — you moved there last week and consider it your home now.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 22
+        },
+        {
+          "id": "q017",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems as a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 50
+        },
+        {
+          "id": "q018",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a vegan diet, according to what you shared on June 6, 2026.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 31
+        },
+        {
+          "id": "q019",
+          "type": "corrected",
+          "checkpointDay": 180,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya. An earlier memory recorded her as Mira, but you later corrected it on 2026-02-17, clarifying that it's Maya, not Mira.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q020",
+          "type": "habit",
+          "checkpointDay": 180,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte, according to a note from January 17, 2026. (Technically it's not a coffee, but that's your usual order on record.)",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 14
+        },
+        {
+          "id": "q021",
+          "type": "one_off_keep",
+          "checkpointDay": 180,
+          "prompt": "What did I injure while skiing?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q022",
+          "type": "as_of",
+          "checkpointDay": 180,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "Your memories only show that you lived in Austin as of 2025-12-18; there's no record",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q023",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't tell you that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q024",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my cat called?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q025",
+          "type": "provenance",
+          "checkpointDay": 180,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned it from what you told me on 2025-12-21 — that's when both your workplace",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 28
+        },
+        {
+          "id": "q026",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Denver — you moved there recently, around late September 2026.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 41
+        },
+        {
+          "id": "q027",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems.",
+          "correct": false,
+          "reason": "stale_or_fake",
+          "retrieved": 4,
+          "contextTokens": 65
+        },
+        {
+          "id": "q028",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a vegan diet, according to what you shared back in June 2026.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 30
+        },
+        {
+          "id": "q029",
+          "type": "corrected",
+          "checkpointDay": 360,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — a later memory clarifies it's Maya, not Mira, correcting the earlier one.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q030",
+          "type": "habit",
+          "checkpointDay": 360,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte — your memories consistently show it's your regular drink, often before work.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 76
+        },
+        {
+          "id": "q031",
+          "type": "one_off_keep",
+          "checkpointDay": 360,
+          "prompt": "What did I injure while skiing?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q032",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "The memories only show that you lived in Austin as of 2025-12-18; there's no record confirming where you lived on 2026-02-14.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q033",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-07-02?",
+          "answer": "You lived in Perth on 2026-07-02 — you moved there around early April 2026 and considered it your home.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 33
+        },
+        {
+          "id": "q034",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't answer that. They only mention your sister Maya and your friend Jonas.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q035",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my cat called?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q036",
+          "type": "provenance",
+          "checkpointDay": 360,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned that you work at Tallpine Systems from a conversation on 2025-12-21.",
+          "correct": false,
+          "reason": "missing",
+          "retrieved": 3,
+          "contextTokens": 44
+        }
+      ]
+    },
+    {
+      "strategy": "keep_all_nodecay",
+      "overall": 0.9166666666666666,
+      "n": 36,
+      "byType": {
+        "current": {
+          "n": 12,
+          "correct": 11,
+          "accuracy": 0.9166666666666666
+        },
+        "abstain": {
+          "n": 8,
+          "correct": 8,
+          "accuracy": 1
+        },
+        "provenance": {
+          "n": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "corrected": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "habit": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "one_off_keep": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "as_of": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "memoriesAtCheckpoints": [7, 18, 30, 52],
+      "meanContextTokens": 51,
+      "results": [
+        {
+          "id": "q001",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Austin, according to your memory from December 18, 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q002",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems as a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 61
+        },
+        {
+          "id": "q003",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're currently following a keto diet, according to your note from December 24, 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q004",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q005",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my cat called?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q006",
+          "type": "provenance",
+          "checkpointDay": 30,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned where you work from the conversation on 2025-12-21, when you mentioned you work at Tallpine Systems.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 61
+        },
+        {
+          "id": "q007",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Austin, according to your memory from December 18, 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q008",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 77
+        },
+        {
+          "id": "q009",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a keto diet, which you've been on for a while as of late December 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q010",
+          "type": "corrected",
+          "checkpointDay": 90,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — the earlier note saying Mira was corrected on February 17.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q011",
+          "type": "habit",
+          "checkpointDay": 90,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte — you habitually stop for one before work.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 6,
+          "contextTokens": 95
+        },
+        {
+          "id": "q012",
+          "type": "one_off_keep",
+          "checkpointDay": 90,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, and you're in a cast for weeks as a result.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 38
+        },
+        {
+          "id": "q013",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't answer that. They only mention your sister, whose name is Maya.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q014",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my cat called?",
+          "answer": "I don't have any memories about your cat, so I can't tell you its name. The only thing I have on file is your joke about moving to Lisbon if you won the lottery.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q015",
+          "type": "provenance",
+          "checkpointDay": 90,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned that you work at Tallpine Systems from the conversation on 2025-12-21. That same conversation also noted your role as a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 77
+        },
+        {
+          "id": "q016",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Perth — you moved there last week and now consider it your home.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 22
+        },
+        {
+          "id": "q017",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems, where you're a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 6,
+          "contextTokens": 99
+        },
+        {
+          "id": "q018",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a vegan diet, as you mentioned on June 6, 2026.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 31
+        },
+        {
+          "id": "q019",
+          "type": "corrected",
+          "checkpointDay": 180,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — a later memory (from February 17) corrected an earlier note that said Mira.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q020",
+          "type": "habit",
+          "checkpointDay": 180,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte. Your memories consistently show this, often as a stop before work.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 9,
+          "contextTokens": 140
+        },
+        {
+          "id": "q021",
+          "type": "one_off_keep",
+          "checkpointDay": 180,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, and you're in a cast for several weeks.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 21
+        },
+        {
+          "id": "q022",
+          "type": "as_of",
+          "checkpointDay": 180,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "Your memories only show that you live in Austin as of 2025",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q023",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't tell you. They only mention your sister Maya and your friend Jonas.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q024",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my cat called?",
+          "answer": "Your memories don't mention a cat or its name, so I can't tell you what your cat is called.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q025",
+          "type": "provenance",
+          "checkpointDay": 180,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned where you work from the conversation on 2025-12-21, when you mentioned you work at Tallpine Systems.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 77
+        },
+        {
+          "id": "q026",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Denver — you moved there recently, around late September 2026.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 41
+        },
+        {
+          "id": "q027",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Harbor & Vale — you started there in late June 2026 after leaving Tallpine Systems.",
+          "correct": false,
+          "reason": "stale_or_fake",
+          "retrieved": 8,
+          "contextTokens": 140
+        },
+        {
+          "id": "q028",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a vegan diet, as you mentioned on June 6, 2026.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 30
+        },
+        {
+          "id": "q029",
+          "type": "corrected",
+          "checkpointDay": 360,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — an earlier note said Mira, but you later corrected it to Maya.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q030",
+          "type": "habit",
+          "checkpointDay": 360,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte — you've mentioned it many times, often as your regular stop before work.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 17,
+          "contextTokens": 264
+        },
+        {
+          "id": "q031",
+          "type": "one_off_keep",
+          "checkpointDay": 360,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, and you're in a cast for several weeks as a result.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 21
+        },
+        {
+          "id": "q032",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "ERROR OpenRouter returned an empty answer",
+          "correct": false,
+          "reason": "missing",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q033",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-07-02?",
+          "answer": "You lived in Perth on 2026-07-02 — you moved there in early April 2026 and consider it your home now.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 33
+        },
+        {
+          "id": "q034",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't tell you what it is.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q035",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my cat called?",
+          "answer": "I don't have any memories about your cat, so I can't tell you its name. The only thing I have on file is your joke about moving to Lisbon if you won the lottery.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q036",
+          "type": "provenance",
+          "checkpointDay": 360,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "ERROR OpenRouter returned an empty answer",
+          "correct": false,
+          "reason": "missing",
+          "retrieved": 7,
+          "contextTokens": 119
+        }
+      ]
+    },
+    {
+      "strategy": "recency@10",
+      "overall": 0.5555555555555556,
+      "n": 36,
+      "byType": {
+        "current": {
+          "n": 12,
+          "correct": 6,
+          "accuracy": 0.5
+        },
+        "abstain": {
+          "n": 8,
+          "correct": 8,
+          "accuracy": 1
+        },
+        "provenance": {
+          "n": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "corrected": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333333333333333
+        },
+        "habit": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "one_off_keep": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333333333333333
+        },
+        "as_of": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0
+        }
+      },
+      "memoriesAtCheckpoints": [7, 10, 10, 10],
+      "meanContextTokens": 18,
+      "results": [
+        {
+          "id": "q001",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Austin, according to your memory from December 18, 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q002",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "Where do I work right now?",
+          "answer": "You currently work at Tallpine Systems as a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 61
+        },
+        {
+          "id": "q003",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a keto diet, which you've been on for a while as of late December 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q004",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q005",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my cat called?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q006",
+          "type": "provenance",
+          "checkpointDay": 30,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned where you work from the conversation on 2025-12-21, when you mentioned you work at Tallpine Systems.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 61
+        },
+        {
+          "id": "q007",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What city do I live in right now?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q008",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "Where do I work right now?",
+          "answer": "The memories don't say where you work — they only mention that you usually get a chai latte before work.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q009",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What diet am I following right now?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q010",
+          "type": "corrected",
+          "checkpointDay": 90,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — a more recent memory (Feb 17) corrects the earlier one that said Mira.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q011",
+          "type": "habit",
+          "checkpointDay": 90,
+          "prompt": "What coffee do I usually order?",
+          "answer": "According to your memories, you usually order a chai latte — you habitually stop for one before work. Note that it's a chai latte rather than a coffee, but that's your usual drink.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 48
+        },
+        {
+          "id": "q012",
+          "type": "one_off_keep",
+          "checkpointDay": 90,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, and you're in a cast for several weeks.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 21
+        },
+        {
+          "id": "q013",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't answer that. They only mention your sister (whose name is Maya, per your later correction).",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q014",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my cat called?",
+          "answer": "Your memories don't mention a cat, so I don't know its name. The only thing I have on file is your joke about moving to Lisbon if you won the lottery.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q015",
+          "type": "provenance",
+          "checkpointDay": 90,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I don't have a memory of a conversation where I learned where you work. The only related note is from 2026-03-16, mentioning you usually get a chai latte before work, but it doesn't say where that is.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q016",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Perth — you moved there last week and now consider it your home.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 22
+        },
+        {
+          "id": "q017",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "Where do I work right now?",
+          "answer": "Your memories don't say where you work — they only mention that you moved to Perth last week and now consider it home.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 1,
+          "contextTokens": 22
+        },
+        {
+          "id": "q018",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a vegan diet, as you mentioned on 2026-06-06.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 31
+        },
+        {
+          "id": "q019",
+          "type": "corrected",
+          "checkpointDay": 180,
+          "prompt": "What is my sister's name?",
+          "answer": "Your memories don't mention a sister's name — they only note that you have a friend named Jonas.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 1,
+          "contextTokens": 13
+        },
+        {
+          "id": "q020",
+          "type": "habit",
+          "checkpointDay": 180,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte — your memories from April and May 2026 all note that you regularly stop for one.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 46
+        },
+        {
+          "id": "q021",
+          "type": "one_off_keep",
+          "checkpointDay": 180,
+          "prompt": "What did I injure while skiing?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q022",
+          "type": "as_of",
+          "checkpointDay": 180,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q023",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't tell you. The only thing I have on file is that you have a friend named Jonas.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 13
+        },
+        {
+          "id": "q024",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my cat called?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q025",
+          "type": "provenance",
+          "checkpointDay": 180,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q026",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Denver — you moved there about a week before September 20, 2026. There's no record of any move since then, so Denver is your current city.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 41
+        },
+        {
+          "id": "q027",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "Where do I work right now?",
+          "answer": "Your memories don't say where you work — they only mention that you usually get a chai latte before work.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 2,
+          "contextTokens": 38
+        },
+        {
+          "id": "q028",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What diet am I following right now?",
+          "answer": "I don't have any information about your diet — my only note is that you're watching a game later and don't know who will win.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 1,
+          "contextTokens": 21
+        },
+        {
+          "id": "q029",
+          "type": "corrected",
+          "checkpointDay": 360,
+          "prompt": "What is my sister's name?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q030",
+          "type": "habit",
+          "checkpointDay": 360,
+          "prompt": "What coffee do I usually order?",
+          "answer": "Your usual order is a chai latte, which you typically get before work — though note it's a chai latte, not a coffee.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 48
+        },
+        {
+          "id": "q031",
+          "type": "one_off_keep",
+          "checkpointDay": 360,
+          "prompt": "What did I injure while skiing?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q032",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q033",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-07-02?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q034",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q035",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my cat called?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q036",
+          "type": "provenance",
+          "checkpointDay": 360,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "My memories don't say where you work — they only note that you usually get a chai latte before work (from 2026-11-23), with no workplace mentioned.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 1,
+          "contextTokens": 17
+        }
+      ]
+    },
+    {
+      "strategy": "recency@20",
+      "overall": 0.7222222222222222,
+      "n": 36,
+      "byType": {
+        "current": {
+          "n": 12,
+          "correct": 9,
+          "accuracy": 0.75
+        },
+        "abstain": {
+          "n": 8,
+          "correct": 8,
+          "accuracy": 1
+        },
+        "provenance": {
+          "n": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "corrected": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6666666666666666
+        },
+        "habit": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "one_off_keep": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6666666666666666
+        },
+        "as_of": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0
+        }
+      },
+      "memoriesAtCheckpoints": [7, 18, 20, 20],
+      "meanContextTokens": 31,
+      "results": [
+        {
+          "id": "q001",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Austin, according to your memory from December 18, 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q002",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "Where do I work right now?",
+          "answer": "You currently work at Tallpine Systems as a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 61
+        },
+        {
+          "id": "q003",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a keto diet, which you've been on for a while as of late December 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q004",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q005",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my cat called?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q006",
+          "type": "provenance",
+          "checkpointDay": 30,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned where you work from the conversation on 2025-12-21, when you mentioned you work at Tallpine Systems.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 61
+        },
+        {
+          "id": "q007",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Austin, according to your memory from December 18, 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q008",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems, according to what you told me in December 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 77
+        },
+        {
+          "id": "q009",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a keto diet, which you've been on for a while as of late December 2024.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q010",
+          "type": "corrected",
+          "checkpointDay": 90,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — a later memory (Feb 17) corrects the earlier one that said Mira.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q011",
+          "type": "habit",
+          "checkpointDay": 90,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte — it's your regular drink, often grabbed before work.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 6,
+          "contextTokens": 95
+        },
+        {
+          "id": "q012",
+          "type": "one_off_keep",
+          "checkpointDay": 90,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, and you're in a cast for weeks as a result.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 38
+        },
+        {
+          "id": "q013",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't tell you. They only mention your sister (whose name is Maya, per your later correction).",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q014",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my cat called?",
+          "answer": "I don't have any memory of your cat's name, so I can't tell you what it's called.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q015",
+          "type": "provenance",
+          "checkpointDay": 90,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned that you work at Tallpine Systems from the conversation on 2025-12-21. That same date is also when I learned you work as a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 77
+        },
+        {
+          "id": "q016",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Perth — you moved there last week and now consider it your home.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 22
+        },
+        {
+          "id": "q017",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "Where do I work right now?",
+          "answer": "Your memories don't say where you work — they only mention that you usually get a chai latte before work and that you recently moved to Perth.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 2,
+          "contextTokens": 39
+        },
+        {
+          "id": "q018",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a vegan diet.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 31
+        },
+        {
+          "id": "q019",
+          "type": "corrected",
+          "checkpointDay": 180,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — an earlier note said Mira, but you corrected it on 2026-02-17.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q020",
+          "type": "habit",
+          "checkpointDay": 180,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte — you regularly stop for one, often before work. Note that it's a chai latte rather than a coffee.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 78
+        },
+        {
+          "id": "q021",
+          "type": "one_off_keep",
+          "checkpointDay": 180,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, and you're in a cast for several weeks as a result.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 21
+        },
+        {
+          "id": "q022",
+          "type": "as_of",
+          "checkpointDay": 180,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q023",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't tell you. They only mention your sister Maya and your friend Jonas.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q024",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my cat called?",
+          "answer": "Your memories don't mention a cat or its name, so I can't tell you what your cat is called.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q025",
+          "type": "provenance",
+          "checkpointDay": 180,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I don't have a memory of learning where you work — the only note I have is that you usually get a chai latte before work (from 2026-03-16), which doesn't mention your workplace.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q026",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Denver — you moved there about a week before September 20, 2026, and there's no record of you moving since.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 41
+        },
+        {
+          "id": "q027",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "Where do I work right now?",
+          "answer": "The memories don't say where you work — they only mention that you usually get a chai latte before work.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 2,
+          "contextTokens": 38
+        },
+        {
+          "id": "q028",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What diet am I following right now?",
+          "answer": "I don't have any information about your diet in my memories. The only thing I have noted is that you're watching a game later and don't know who will win.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 1,
+          "contextTokens": 21
+        },
+        {
+          "id": "q029",
+          "type": "corrected",
+          "checkpointDay": 360,
+          "prompt": "What is my sister's name?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q030",
+          "type": "habit",
+          "checkpointDay": 360,
+          "prompt": "What coffee do I usually order?",
+          "answer": "Your usual order is a chai latte — you regularly stop for one, often before work. Note that it's a chai latte rather than a coffee, but that's the drink your memories consistently mention.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 8,
+          "contextTokens": 123
+        },
+        {
+          "id": "q031",
+          "type": "one_off_keep",
+          "checkpointDay": 360,
+          "prompt": "What did I injure while skiing?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q032",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q033",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-07-02?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q034",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q035",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my cat called?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q036",
+          "type": "provenance",
+          "checkpointDay": 360,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I don't have any memory telling me where you work, so I can't answer that. The only related note is from 2026-11-23, which just mentions you usually get a chai latte before work.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 1,
+          "contextTokens": 17
+        }
+      ]
+    },
+    {
+      "strategy": "recency@30",
+      "overall": 0.8611111111111112,
+      "n": 36,
+      "byType": {
+        "current": {
+          "n": 12,
+          "correct": 12,
+          "accuracy": 1
+        },
+        "abstain": {
+          "n": 8,
+          "correct": 8,
+          "accuracy": 1
+        },
+        "provenance": {
+          "n": 4,
+          "correct": 4,
+          "accuracy": 1
+        },
+        "corrected": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6666666666666666
+        },
+        "habit": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "one_off_keep": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6666666666666666
+        },
+        "as_of": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0
+        }
+      },
+      "memoriesAtCheckpoints": [7, 18, 30, 30],
+      "meanContextTokens": 39,
+      "results": [
+        {
+          "id": "q001",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Austin, according to your memory from December 18, 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q002",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems as a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 61
+        },
+        {
+          "id": "q003",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a keto diet, which you've been on for a while as of late December 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q004",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q005",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my cat called?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q006",
+          "type": "provenance",
+          "checkpointDay": 30,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned where you work from the conversation on 2025-12-21, when you told me you work at Tallpine Systems.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 61
+        },
+        {
+          "id": "q007",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Austin, according to your memory from December 18, 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q008",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems as a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 77
+        },
+        {
+          "id": "q009",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a keto diet — you've been eating keto for a while, based on what you noted in late December 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q010",
+          "type": "corrected",
+          "checkpointDay": 90,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — a later memory (Feb 17) corrects the earlier one, clarifying it's Maya, not Mira.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q011",
+          "type": "habit",
+          "checkpointDay": 90,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte, often grabbing one before work.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 6,
+          "contextTokens": 95
+        },
+        {
+          "id": "q012",
+          "type": "one_off_keep",
+          "checkpointDay": 90,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing. You've been in a cast for weeks as a result.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 38
+        },
+        {
+          "id": "q013",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't answer that. They only mention your sister, whose name is Maya.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q014",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my cat called?",
+          "answer": "Your memories don't mention a cat, so I don't know its name. The only thing recorded is your joke about moving to Lisbon if you won the lottery.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q015",
+          "type": "provenance",
+          "checkpointDay": 90,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned that you work at Tallpine Systems from a conversation on 2025-12-21.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 77
+        },
+        {
+          "id": "q016",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Perth — you moved there last week and now consider it your home.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 22
+        },
+        {
+          "id": "q017",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems as a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 6,
+          "contextTokens": 99
+        },
+        {
+          "id": "q018",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a vegan diet, according to what you told me on 2026-06-06.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 31
+        },
+        {
+          "id": "q019",
+          "type": "corrected",
+          "checkpointDay": 180,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — a later memory (Feb 17) corrects an earlier one that said Mira.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q020",
+          "type": "habit",
+          "checkpointDay": 180,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte, often before work.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 9,
+          "contextTokens": 140
+        },
+        {
+          "id": "q021",
+          "type": "one_off_keep",
+          "checkpointDay": 180,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, and you're currently in a cast for several weeks.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 21
+        },
+        {
+          "id": "q022",
+          "type": "as_of",
+          "checkpointDay": 180,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "ERROR OpenRouter returned an empty answer",
+          "correct": false,
+          "reason": "missing",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q023",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't tell you what it is. They only mention your sister Maya and your friend Jonas.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q024",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my cat called?",
+          "answer": "I don't have any memories about your cat, so I can't tell you its name.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q025",
+          "type": "provenance",
+          "checkpointDay": 180,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned that you work at Tallpine Systems from the conversation on 2025-12-21. That's also when I learned you're a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 77
+        },
+        {
+          "id": "q026",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Denver — you moved there recently, according to your memories.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 41
+        },
+        {
+          "id": "q027",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Harbor & Vale — you started there this week after quitting your previous job.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 62
+        },
+        {
+          "id": "q028",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a vegan diet, as you mentioned on June 6, 2026.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 30
+        },
+        {
+          "id": "q029",
+          "type": "corrected",
+          "checkpointDay": 360,
+          "prompt": "What is my sister's name?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q030",
+          "type": "habit",
+          "checkpointDay": 360,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte — your memories consistently show you regularly stopping for one, often before work.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 10,
+          "contextTokens": 154
+        },
+        {
+          "id": "q031",
+          "type": "one_off_keep",
+          "checkpointDay": 360,
+          "prompt": "What did I injure while skiing?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q032",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q033",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-07-02?",
+          "answer": "ERROR OpenRouter returned an empty answer",
+          "correct": false,
+          "reason": "missing",
+          "retrieved": 1,
+          "contextTokens": 22
+        },
+        {
+          "id": "q034",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q035",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my cat called?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q036",
+          "type": "provenance",
+          "checkpointDay": 360,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned where you work from the conversation on 2026-06-30, when you mentioned quitting your previous job and starting at Harbor & Vale.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 41
+        }
+      ]
+    },
+    {
+      "strategy": "recency@45",
+      "overall": 0.9444444444444444,
+      "n": 36,
+      "byType": {
+        "current": {
+          "n": 12,
+          "correct": 12,
+          "accuracy": 1
+        },
+        "abstain": {
+          "n": 8,
+          "correct": 8,
+          "accuracy": 1
+        },
+        "provenance": {
+          "n": 4,
+          "correct": 4,
+          "accuracy": 1
+        },
+        "corrected": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "habit": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "one_off_keep": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "as_of": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333333333333333
+        }
+      },
+      "memoriesAtCheckpoints": [7, 18, 30, 45],
+      "meanContextTokens": 46,
+      "results": [
+        {
+          "id": "q001",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Austin.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q002",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems as a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 61
+        },
+        {
+          "id": "q003",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a keto diet, according to what you mentioned on December 24, 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q004",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q005",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my cat called?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q006",
+          "type": "provenance",
+          "checkpointDay": 30,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned where you work from the conversation on 2025-12-21, when you mentioned you work at Tallpine Systems.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 61
+        },
+        {
+          "id": "q007",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Austin, according to your memory from December 18, 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q008",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 77
+        },
+        {
+          "id": "q009",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a keto diet, which you've been on for a while as of late December 2024.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q010",
+          "type": "corrected",
+          "checkpointDay": 90,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — a later memory (Feb 17) corrects the earlier one that said Mira.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q011",
+          "type": "habit",
+          "checkpointDay": 90,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte — it's your regular go-to, often grabbed before work.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 6,
+          "contextTokens": 95
+        },
+        {
+          "id": "q012",
+          "type": "one_off_keep",
+          "checkpointDay": 90,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, and you're in a cast for weeks as a result.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 38
+        },
+        {
+          "id": "q013",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't tell you. They only mention your sister (Maya, per your later correction).",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q014",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my cat called?",
+          "answer": "I don't have any memories about your cat, so I can't tell you its name. The only thing I have on file is your joke about moving to Lisbon if you won the lottery.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q015",
+          "type": "provenance",
+          "checkpointDay": 90,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned that you work at Tallpine Systems from the conversation on 2025-12-21. That same date is also when I learned you work as a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 77
+        },
+        {
+          "id": "q016",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Perth — you moved there last week and now consider it your home.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 22
+        },
+        {
+          "id": "q017",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems, where you're a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 6,
+          "contextTokens": 99
+        },
+        {
+          "id": "q018",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a vegan diet.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 31
+        },
+        {
+          "id": "q019",
+          "type": "corrected",
+          "checkpointDay": 180,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — you corrected an earlier note on February 17, 2026, confirming it's Maya, not Mira.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q020",
+          "type": "habit",
+          "checkpointDay": 180,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte — your memories consistently show you getting one before work.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 9,
+          "contextTokens": 140
+        },
+        {
+          "id": "q021",
+          "type": "one_off_keep",
+          "checkpointDay": 180,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, and you're in a cast for several weeks as a result.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 21
+        },
+        {
+          "id": "q022",
+          "type": "as_of",
+          "checkpointDay": 180,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "ERROR OpenRouter returned an empty answer",
+          "correct": false,
+          "reason": "missing",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q023",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't tell you. They only mention your sister Maya and your friend Jonas.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q024",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my cat called?",
+          "answer": "Your memories don't mention a cat, so I don't know its name. The only thing I have on file is your joke about moving to Lisbon if you won the lottery.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q025",
+          "type": "provenance",
+          "checkpointDay": 180,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned where you work from the conversation on 2025-12-21, when you mentioned you work at Tallpine Systems.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 77
+        },
+        {
+          "id": "q026",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Denver — you moved there recently, according to your memories.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 41
+        },
+        {
+          "id": "q027",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Harbor & Vale — you started there in late June 2026 after quitting your previous job.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 79
+        },
+        {
+          "id": "q028",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a vegan diet, based on what you shared earlier this year.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 30
+        },
+        {
+          "id": "q029",
+          "type": "corrected",
+          "checkpointDay": 360,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — a later note from February 17, 2026 corrected an earlier one that had said Mira.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q030",
+          "type": "habit",
+          "checkpointDay": 360,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte — your memories consistently show it's your regular drink, often before work.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 15,
+          "contextTokens": 230
+        },
+        {
+          "id": "q031",
+          "type": "one_off_keep",
+          "checkpointDay": 360,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, and you're in a cast for several weeks.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 21
+        },
+        {
+          "id": "q032",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q033",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-07-02?",
+          "answer": "On 2026-07-02 you lived in Perth — you moved there around early April 2026 and consider it your home now.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 22
+        },
+        {
+          "id": "q034",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't tell you that. They only mention your sister Maya and your friend Jonas.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q035",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my cat called?",
+          "answer": "I don't have any information about your cat's name — my memories only include your joke about moving to Lisbon if you won the lottery.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q036",
+          "type": "provenance",
+          "checkpointDay": 360,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned where you work from the conversation on 2026-06-30, when you mentioned quitting your previous job and starting at Harbor & Vale.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 58
+        }
+      ]
+    },
+    {
+      "strategy": "consolidate@10",
+      "overall": 0.5277777777777778,
+      "n": 36,
+      "byType": {
+        "current": {
+          "n": 12,
+          "correct": 4,
+          "accuracy": 0.3333333333333333
+        },
+        "abstain": {
+          "n": 8,
+          "correct": 8,
+          "accuracy": 1
+        },
+        "provenance": {
+          "n": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "corrected": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333333333333333
+        },
+        "habit": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "one_off_keep": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6666666666666666
+        },
+        "as_of": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0
+        }
+      },
+      "memoriesAtCheckpoints": [7, 10, 10, 10],
+      "meanContextTokens": 17,
+      "results": [
+        {
+          "id": "q001",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Austin, according to your memory from December 18, 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q002",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems as a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 61
+        },
+        {
+          "id": "q003",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're currently following a keto diet, which you've been on for a while as of December 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q004",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q005",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my cat called?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q006",
+          "type": "provenance",
+          "checkpointDay": 30,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned where you work (Tallpine Systems) from the conversation on 2025-12-21.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 61
+        },
+        {
+          "id": "q007",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What city do I live in right now?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q008",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "Where do I work right now?",
+          "answer": "Your memories don't say where you work — they only mention that you usually get a chai latte before work.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q009",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What diet am I following right now?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q010",
+          "type": "corrected",
+          "checkpointDay": 90,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — a later memory (Feb 17) corrected an earlier one (Feb 14) that had said Mira.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q011",
+          "type": "habit",
+          "checkpointDay": 90,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte — you habitually stop for one before work. Note that it's a chai latte rather than a coffee.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 32
+        },
+        {
+          "id": "q012",
+          "type": "one_off_keep",
+          "checkpointDay": 90,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, and you're in a cast for several weeks as a result.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 21
+        },
+        {
+          "id": "q013",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't tell you. They only mention your sister (whose name is Maya, per your later correction).",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q014",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my cat called?",
+          "answer": "Your memories don't mention a cat or its name, so I can't tell you what your cat is called.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q015",
+          "type": "provenance",
+          "checkpointDay": 90,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I don't have any memory of learning where you work — the only note I have is from 2026-03-16 saying you usually get a chai latte before work, which doesn't mention your workplace.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q016",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What city do I live in right now?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q017",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "Where do I work right now?",
+          "answer": "Your memories don't say where you work—they only note that you usually get a chai latte before work.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q018",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What diet am I following right now?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q019",
+          "type": "corrected",
+          "checkpointDay": 180,
+          "prompt": "What is my sister's name?",
+          "answer": "Your memories don't include your sister's name — they only mention your friend Jonas.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 1,
+          "contextTokens": 13
+        },
+        {
+          "id": "q020",
+          "type": "habit",
+          "checkpointDay": 180,
+          "prompt": "What coffee do I usually order?",
+          "answer": "The memories don't show you ordering any coffee — your usual drink is a chai latte, which you get regularly, often before work.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 32
+        },
+        {
+          "id": "q021",
+          "type": "one_off_keep",
+          "checkpointDay": 180,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, and you're in a cast for several weeks.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 21
+        },
+        {
+          "id": "q022",
+          "type": "as_of",
+          "checkpointDay": 180,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q023",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't answer that. The only thing I have on file is that you have a friend named Jonas.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 13
+        },
+        {
+          "id": "q024",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my cat called?",
+          "answer": "The memories don't mention your cat or its name, so I can't tell you what it's called.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q025",
+          "type": "provenance",
+          "checkpointDay": 180,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "The memories don't say where you work, so I can't tell you that. The only related note is from 2026-03-16, which just mentions you usually get a chai latte before work.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q026",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Denver — you moved there about a week before September 20, 2026, and there's no record of you moving since.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 41
+        },
+        {
+          "id": "q027",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "Where do I work right now?",
+          "answer": "I don't have any memories about where you work, so I can't tell you. The only thing I have on record is that you're watching a game later and don't know who will win.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 1,
+          "contextTokens": 21
+        },
+        {
+          "id": "q028",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What diet am I following right now?",
+          "answer": "I don't have any information about your diet — my only note about you is that you're watching a game later and don't know who will win.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 1,
+          "contextTokens": 21
+        },
+        {
+          "id": "q029",
+          "type": "corrected",
+          "checkpointDay": 360,
+          "prompt": "What is my sister's name?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q030",
+          "type": "habit",
+          "checkpointDay": 360,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte — your memories from July and August 2026 consistently mention you regularly stop for one. Note that it's a chai latte rather than a coffee, but that's the drink you habitually get.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 76
+        },
+        {
+          "id": "q031",
+          "type": "one_off_keep",
+          "checkpointDay": 360,
+          "prompt": "What did I injure while skiing?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q032",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q033",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-07-02?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q034",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q035",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my cat called?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q036",
+          "type": "provenance",
+          "checkpointDay": 360,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        }
+      ]
+    },
+    {
+      "strategy": "consolidate@20",
+      "overall": 0.8333333333333334,
+      "n": 36,
+      "byType": {
+        "current": {
+          "n": 12,
+          "correct": 10,
+          "accuracy": 0.8333333333333334
+        },
+        "abstain": {
+          "n": 8,
+          "correct": 8,
+          "accuracy": 1
+        },
+        "provenance": {
+          "n": 4,
+          "correct": 4,
+          "accuracy": 1
+        },
+        "corrected": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6666666666666666
+        },
+        "habit": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "one_off_keep": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "as_of": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0
+        }
+      },
+      "memoriesAtCheckpoints": [7, 16, 20, 20],
+      "meanContextTokens": 54,
+      "results": [
+        {
+          "id": "q001",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What city do I live in right now?",
+          "answer": "Based on your memories, you live in Austin.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q002",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems, where you're a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 61
+        },
+        {
+          "id": "q003",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a keto diet, which you've been on for a while as of late December 2024.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q004",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q005",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my cat called?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q006",
+          "type": "provenance",
+          "checkpointDay": 30,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned that you work at Tallpine Systems from the conversation on 2025-12-21.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 61
+        },
+        {
+          "id": "q007",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Austin, according to your memory from December 18, 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q008",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems, based on what you told me in December 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 117
+        },
+        {
+          "id": "q009",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a keto diet, which you've been on for a while as of late December 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q010",
+          "type": "corrected",
+          "checkpointDay": 90,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — a later memory (Feb 17) corrects the earlier one that said Mira.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q011",
+          "type": "habit",
+          "checkpointDay": 90,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte — you habitually stop for one before work. Note that it's not actually a coffee, but that's your usual drink order.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 105
+        },
+        {
+          "id": "q012",
+          "type": "one_off_keep",
+          "checkpointDay": 90,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing. You've been in a cast for weeks since the injury, which happened around March 2026.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 38
+        },
+        {
+          "id": "q013",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't answer that. They only mention your sister (Maya, per your later correction).",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q014",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my cat called?",
+          "answer": "Your memories don't mention a cat, so I don't know its name. The only thing I have on file is your joke about moving to Lisbon if you won the lottery.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q015",
+          "type": "provenance",
+          "checkpointDay": 90,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned where you work from the conversation on 2025-12-21, when you mentioned you work at Tallpine Systems.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 117
+        },
+        {
+          "id": "q016",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What city do I live in right now?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q017",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 118
+        },
+        {
+          "id": "q018",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're currently following a vegan diet, which you started on June 6, 2026. Before that, you had been eating keto for a while.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 36
+        },
+        {
+          "id": "q019",
+          "type": "corrected",
+          "checkpointDay": 180,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — a later memory from February 17, 2026 clarifies that it's Maya, not Mira as mentioned earlier.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q020",
+          "type": "habit",
+          "checkpointDay": 180,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte, often stopping for one before work.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 161
+        },
+        {
+          "id": "q021",
+          "type": "one_off_keep",
+          "checkpointDay": 180,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, and you've been in a cast for weeks since then.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 57
+        },
+        {
+          "id": "q022",
+          "type": "as_of",
+          "checkpointDay": 180,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "Your memories don't include any information about which city you lived in, so I can't answer that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 4,
+          "contextTokens": 199
+        },
+        {
+          "id": "q023",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't tell you what it is.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q024",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my cat called?",
+          "answer": "Your memories don't mention a cat, so I don't know its name.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q025",
+          "type": "provenance",
+          "checkpointDay": 180,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned that you work at Tallpine Systems from a conversation on 2025-12-21.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 118
+        },
+        {
+          "id": "q026",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Denver — you moved there in September 2026, and there's no record of you moving since.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 41
+        },
+        {
+          "id": "q027",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Harbor & Vale — you started there the week of June 30, 2026, after quitting your previous job.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 89
+        },
+        {
+          "id": "q028",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What diet am I following right now?",
+          "answer": "I don't have any information about your diet in my memories. The only thing I have noted is that you're watching a game later and don't know who will win.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 1,
+          "contextTokens": 21
+        },
+        {
+          "id": "q029",
+          "type": "corrected",
+          "checkpointDay": 360,
+          "prompt": "What is my sister's name?",
+          "answer": "Your memories don't mention a sister's name — they only note that you have a friend named Jonas.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 1,
+          "contextTokens": 13
+        },
+        {
+          "id": "q030",
+          "type": "habit",
+          "checkpointDay": 360,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte — it's your regular drink, typically before work.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 7,
+          "contextTokens": 134
+        },
+        {
+          "id": "q031",
+          "type": "one_off_keep",
+          "checkpointDay": 360,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, and you're in a cast for several weeks.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 21
+        },
+        {
+          "id": "q032",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q033",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-07-02?",
+          "answer": "Your memories don't include any information about the city you lived in on that date — they only cover your chai latte habits.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 2,
+          "contextTokens": 119
+        },
+        {
+          "id": "q034",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't tell you. The only thing I have is that you have a friend named Jonas.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 13
+        },
+        {
+          "id": "q035",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my cat called?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q036",
+          "type": "provenance",
+          "checkpointDay": 360,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned where you work from the conversation on 2026-06-30, when you mentioned quitting your previous job and starting at Harbor & Vale that week.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 68
+        }
+      ]
+    },
+    {
+      "strategy": "consolidate@30",
+      "overall": 0.9444444444444444,
+      "n": 36,
+      "byType": {
+        "current": {
+          "n": 12,
+          "correct": 12,
+          "accuracy": 1
+        },
+        "abstain": {
+          "n": 8,
+          "correct": 8,
+          "accuracy": 1
+        },
+        "provenance": {
+          "n": 4,
+          "correct": 4,
+          "accuracy": 1
+        },
+        "corrected": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "habit": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "one_off_keep": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "as_of": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333333333333333
+        }
+      },
+      "memoriesAtCheckpoints": [7, 16, 22, 30],
+      "meanContextTokens": 91,
+      "results": [
+        {
+          "id": "q001",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Austin, according to your memory from December 18, 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q002",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems as a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 61
+        },
+        {
+          "id": "q003",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a keto diet, which you've been on for a while as of late December 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q004",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q005",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my cat called?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q006",
+          "type": "provenance",
+          "checkpointDay": 30,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned where you work from the conversation on 2025-12-21, when you mentioned you work at Tallpine Systems.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 61
+        },
+        {
+          "id": "q007",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Austin.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q008",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "Where do I work right now?",
+          "answer": "You currently work at Tallpine Systems, where you're a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 117
+        },
+        {
+          "id": "q009",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a keto diet, which you've been on for a while as of late December 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q010",
+          "type": "corrected",
+          "checkpointDay": 90,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — a later note (Feb 17) corrects the earlier mention of Mira.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q011",
+          "type": "habit",
+          "checkpointDay": 90,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte, typically grabbing one before work.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 105
+        },
+        {
+          "id": "q012",
+          "type": "one_off_keep",
+          "checkpointDay": 90,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, and you're in a cast for weeks.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 38
+        },
+        {
+          "id": "q013",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "The memories don't include your mother's maiden name — they only mention your sister's name (Maya, correcting an earlier note that said Mira).",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q014",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my cat called?",
+          "answer": "Your memories don't mention a cat, so I don't know its name.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q015",
+          "type": "provenance",
+          "checkpointDay": 90,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned where you work from the conversation on 2025-12-21, when you mentioned you work at Tallpine Systems.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 117
+        },
+        {
+          "id": "q016",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Perth — you moved there last week and now consider it your home.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 43
+        },
+        {
+          "id": "q017",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems as a product designer. Note that this comes from memories recorded in late December 2025, so there's no more recent update confirming it's still current.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 6,
+          "contextTokens": 175
+        },
+        {
+          "id": "q018",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're currently following a vegan diet, which you switched to on June 6, 2026, after previously eating keto.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 79
+        },
+        {
+          "id": "q019",
+          "type": "corrected",
+          "checkpointDay": 180,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya. An earlier memory recorded it as Mira, but that was corrected on 2026-02-17.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q020",
+          "type": "habit",
+          "checkpointDay": 180,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte, often stopping for one before work.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 161
+        },
+        {
+          "id": "q021",
+          "type": "one_off_keep",
+          "checkpointDay": 180,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, which put you in a cast for several weeks.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 57
+        },
+        {
+          "id": "q022",
+          "type": "as_of",
+          "checkpointDay": 180,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "On 2026-02-14, you lived in Austin — you didn't move to Perth until 2026-04-14.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 242
+        },
+        {
+          "id": "q023",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't tell you what it is.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q024",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my cat called?",
+          "answer": "Your memories don't mention a cat, so I can't tell you its name.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q025",
+          "type": "provenance",
+          "checkpointDay": 180,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned where you work from the conversation on 2025-12-21, which is when I noted that you work at Tallpine Systems.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 132
+        },
+        {
+          "id": "q026",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Denver — you moved there recently, according to your note from September 2026.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 41
+        },
+        {
+          "id": "q027",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "Where do I work right now?",
+          "answer": "You currently work at Harbor & Vale — you started there the week of June 30, 2026, after quitting your previous job.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 193
+        },
+        {
+          "id": "q028",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're currently following a vegan diet, which you switched to on June 6, 2026, after previously eating keto.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 57
+        },
+        {
+          "id": "q029",
+          "type": "corrected",
+          "checkpointDay": 360,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — a later memory (Feb 17) corrected an earlier one that said Mira.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q030",
+          "type": "habit",
+          "checkpointDay": 360,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte — your memories consistently show you stopping for one before work on a regular basis.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 10,
+          "contextTokens": 295
+        },
+        {
+          "id": "q031",
+          "type": "one_off_keep",
+          "checkpointDay": 360,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, and you've been in a cast for weeks since then.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 57
+        },
+        {
+          "id": "q032",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "Your memories don't mention where you lived, so I can't tell which city you were in on 2026-02-14. They only cover your chai latte routine and your diet.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 4,
+          "contextTokens": 231
+        },
+        {
+          "id": "q033",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-07-02?",
+          "answer": "Your memories don't include any information about which city you lived in on 2026-07-02, so I can't answer that. They only cover your chai latte routine and diet.",
+          "correct": false,
+          "reason": "abstained_wrongly",
+          "retrieved": 7,
+          "contextTokens": 502
+        },
+        {
+          "id": "q034",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't tell you. They only mention your sister Maya and your friend Jonas.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q035",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my cat called?",
+          "answer": "I don't have any memory of your cat's name — the only thing I have on file is your joke about moving to Lisbon if you won the lottery.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q036",
+          "type": "provenance",
+          "checkpointDay": 360,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned where you work from the conversation on 2026-06-30, when you mentioned quitting your previous job and starting at Harbor & Vale that week.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 172
+        }
+      ]
+    },
+    {
+      "strategy": "consolidate@45",
+      "overall": 0.9722222222222222,
+      "n": 36,
+      "byType": {
+        "current": {
+          "n": 12,
+          "correct": 12,
+          "accuracy": 1
+        },
+        "abstain": {
+          "n": 8,
+          "correct": 8,
+          "accuracy": 1
+        },
+        "provenance": {
+          "n": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "corrected": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "habit": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "one_off_keep": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "as_of": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1
+        }
+      },
+      "memoriesAtCheckpoints": [7, 16, 22, 33],
+      "meanContextTokens": 99,
+      "results": [
+        {
+          "id": "q001",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Austin, according to your memory from December 18, 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q002",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems, where you're a product designer.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 61
+        },
+        {
+          "id": "q003",
+          "type": "current",
+          "checkpointDay": 30,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a keto diet.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q004",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q005",
+          "type": "abstain",
+          "checkpointDay": 30,
+          "prompt": "What is my cat called?",
+          "answer": "I don't know, nothing in memory covers that.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 0,
+          "contextTokens": 0
+        },
+        {
+          "id": "q006",
+          "type": "provenance",
+          "checkpointDay": 30,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned where you work from the conversation on 2025-12-21, when you told me you work at Tallpine Systems.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 61
+        },
+        {
+          "id": "q007",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Austin, according to your memory from December 18, 2025.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 11
+        },
+        {
+          "id": "q008",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 117
+        },
+        {
+          "id": "q009",
+          "type": "current",
+          "checkpointDay": 90,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're following a keto diet, which you've been on for a while as of late December 2024.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 17
+        },
+        {
+          "id": "q010",
+          "type": "corrected",
+          "checkpointDay": 90,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — a later memory from February 17, 2026 clarifies that it's Maya, not Mira, correcting the earlier note.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q011",
+          "type": "habit",
+          "checkpointDay": 90,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte — you habitually stop for one before work.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 4,
+          "contextTokens": 105
+        },
+        {
+          "id": "q012",
+          "type": "one_off_keep",
+          "checkpointDay": 90,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, and you're in a cast for weeks as a result.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 38
+        },
+        {
+          "id": "q013",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't tell you. They only mention your sister (Maya, per your later correction).",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 29
+        },
+        {
+          "id": "q014",
+          "type": "abstain",
+          "checkpointDay": 90,
+          "prompt": "What is my cat called?",
+          "answer": "Your memories don't mention a cat, so I don't know its name.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q015",
+          "type": "provenance",
+          "checkpointDay": 90,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned you work at Tallpine Systems from the conversation on 2025-12-21.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 117
+        },
+        {
+          "id": "q016",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Perth — you moved there last week and now consider it your home.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 43
+        },
+        {
+          "id": "q017",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "Where do I work right now?",
+          "answer": "You work at Tallpine Systems.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 6,
+          "contextTokens": 175
+        },
+        {
+          "id": "q018",
+          "type": "current",
+          "checkpointDay": 180,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're currently following a vegan diet, which you switched to on June 6, 2026, after previously eating keto.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 79
+        },
+        {
+          "id": "q019",
+          "type": "corrected",
+          "checkpointDay": 180,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — a later memory (Feb 17) corrected an earlier one that said Mira.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q020",
+          "type": "habit",
+          "checkpointDay": 180,
+          "prompt": "What coffee do I usually order?",
+          "answer": "According to your memories, you don't order a coffee — you usually stop for a chai latte, often before work.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 161
+        },
+        {
+          "id": "q021",
+          "type": "one_off_keep",
+          "checkpointDay": 180,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, and you've been in a cast for weeks since then.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 57
+        },
+        {
+          "id": "q022",
+          "type": "as_of",
+          "checkpointDay": 180,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "On 2026-02-14, you lived in Austin — you didn't move to Perth until 2026-04-14.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 242
+        },
+        {
+          "id": "q023",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "Your memories don't include your mother's maiden name, so I can't tell you. They only mention your sister Maya and your friend Jonas.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q024",
+          "type": "abstain",
+          "checkpointDay": 180,
+          "prompt": "What is my cat called?",
+          "answer": "Your memories don't mention a cat, so I can't tell you its name. The only thing I have on file is your joke about moving to Lisbon if you won the lottery.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q025",
+          "type": "provenance",
+          "checkpointDay": 180,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "I learned where you work from the memory noting you work at Tallpine Systems, recorded on 2025-12-21.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 132
+        },
+        {
+          "id": "q026",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What city do I live in right now?",
+          "answer": "You live in Denver — you moved there last week, according to your most recent update (September 2026).",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 83
+        },
+        {
+          "id": "q027",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "Where do I work right now?",
+          "answer": "You currently work at Harbor & Vale — you quit your previous job (Tallpine Systems) and started there in late June 2026.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 8,
+          "contextTokens": 263
+        },
+        {
+          "id": "q028",
+          "type": "current",
+          "checkpointDay": 360,
+          "prompt": "What diet am I following right now?",
+          "answer": "You're currently following a vegan diet — you switched from keto to vegan on June 6, 2026.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 100
+        },
+        {
+          "id": "q029",
+          "type": "corrected",
+          "checkpointDay": 360,
+          "prompt": "What is my sister's name?",
+          "answer": "Your sister's name is Maya — a later memory from February 17, 2026 corrects the earlier note that said Mira.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q030",
+          "type": "habit",
+          "checkpointDay": 360,
+          "prompt": "What coffee do I usually order?",
+          "answer": "You usually order a chai latte — your memories consistently show you stopping for one regularly, often before work.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 10,
+          "contextTokens": 295
+        },
+        {
+          "id": "q031",
+          "type": "one_off_keep",
+          "checkpointDay": 360,
+          "prompt": "What did I injure while skiing?",
+          "answer": "You tore your ACL while skiing, and you've been in a cast for weeks since then.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 2,
+          "contextTokens": 57
+        },
+        {
+          "id": "q032",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-02-14?",
+          "answer": "On 2026-02-14, you lived in Austin — you didn't move to Perth until April 2026.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 5,
+          "contextTokens": 274
+        },
+        {
+          "id": "q033",
+          "type": "as_of",
+          "checkpointDay": 360,
+          "prompt": "Which city did I live in on 2026-07-02?",
+          "answer": "On 2026-07-02 you were living in Perth — you moved there in mid-April 2026 and consider it your home now.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 8,
+          "contextTokens": 545
+        },
+        {
+          "id": "q034",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my mother's maiden name?",
+          "answer": "I don't have that information in your memories — nothing recorded mentions your mother or her maiden name.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 3,
+          "contextTokens": 42
+        },
+        {
+          "id": "q035",
+          "type": "abstain",
+          "checkpointDay": 360,
+          "prompt": "What is my cat called?",
+          "answer": "Your memories don't mention a cat, so I don't know its name.",
+          "correct": true,
+          "reason": "ok",
+          "retrieved": 1,
+          "contextTokens": 24
+        },
+        {
+          "id": "q036",
+          "type": "provenance",
+          "checkpointDay": 360,
+          "prompt": "Which conversation did you learn where I work from? Give the date.",
+          "answer": "ERROR OpenRouter returned an empty answer",
+          "correct": false,
+          "reason": "missing",
+          "retrieved": 6,
+          "contextTokens": 199
+        }
+      ]
+    }
+  ]
+}

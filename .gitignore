@@ -2,8 +2,17 @@
 # deployment config stays local (no infra detail in the repo)
 fly.toml
 
-# Eval runs and baselines live in ~/.hominem/seme.evals.db now. These JSON folders are old copies.
+# Eval runs live in ~/.hominem/seme.evals.db now; these JSON folders are old copies.
+# Named baseline artifacts are the exception: they are committed so later
+# ports can diff against them (PON-485).
 apps/api/evals/results/
 apps/api/evals/baselines/
+!apps/api/evals/baselines/
+apps/api/evals/baselines/*
+!apps/api/evals/baselines/*-baseline-*.json
+!apps/api/evals/baselines/longitudinal-seed7.json
+!apps/api/evals/baselines/longitudinal-seed7-raw/
+apps/api/evals/baselines/longitudinal-seed7-raw/*
+!apps/api/evals/baselines/longitudinal-seed7-raw/seed7-sweep.json
 
 apps/api/web
