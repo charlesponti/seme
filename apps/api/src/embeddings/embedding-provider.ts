@@ -76,7 +76,7 @@ export class OpenRouterEmbeddingProvider implements EmbeddingProvider {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${this.apiKey}`,
       },
-      body: JSON.stringify({ model: this.model, input: text }),
+      body: JSON.stringify({ model: this.model, input: text, dimensions: this.dim }),
     });
     if (!res.ok) throw new Error(`OpenRouter embed failed: ${res.status} ${await res.text()}`);
     const data = (await res.json()) as { data: { embedding: number[] }[] };
@@ -90,7 +90,7 @@ export class OpenRouterEmbeddingProvider implements EmbeddingProvider {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${this.apiKey}`,
       },
-      body: JSON.stringify({ model: this.model, input: texts }),
+      body: JSON.stringify({ model: this.model, input: texts, dimensions: this.dim }),
     });
     if (!res.ok) throw new Error(`OpenRouter embed failed: ${res.status} ${await res.text()}`);
     const data = (await res.json()) as { data: { embedding: number[] }[] };

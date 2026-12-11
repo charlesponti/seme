@@ -1,0 +1,131 @@
+{
+  "name": "longitudinal-seed7-baseline-2026-12-11",
+  "ran_at": "2026-12-11",
+  "seed": 7,
+  "months": 12,
+  "fingerprint": "c503ab665ddbc5e1",
+  "config": {
+    "extractor_model": "anthropic/claude-haiku-5.5",
+    "answer_model": "z-ai/glm-5.3-flash",
+    "embedding_model": "openrouter:openai/text-embedding-3-small:1024",
+    "git_sha": "f4cda8a",
+    "source_hash": "5fc03f17538e (from core-baseline run, same code)",
+    "note": "Fresh re-run 2026-12-11 (phase 1 ingest + sweep). Prior documented run (evals/longitudinal/README.md): keep_all 29/36 = 0.81, Haiku 5.5 extract + glm-5.3-flash answer + qwen3-embedding:4b (Ollama) embeddings. Differences vs today: embedding provider/model and post-installable-app code path."
+  },
+  "strategies": [
+    {
+      "strategy": "keep_all",
+      "overall": 0.7778,
+      "n": 36,
+      "memoriesAtCheckpoints": [7, 18, 30, 52],
+      "meanContextTokens": 24
+    },
+    {
+      "strategy": "keep_all_nodecay",
+      "overall": 0.9167,
+      "n": 36,
+      "memoriesAtCheckpoints": [7, 18, 30, 52],
+      "meanContextTokens": 51
+    },
+    {
+      "strategy": "recency@10",
+      "overall": 0.5556,
+      "n": 36,
+      "memoriesAtCheckpoints": [7, 10, 10, 10],
+      "meanContextTokens": 18
+    },
+    {
+      "strategy": "recency@20",
+      "overall": 0.7222,
+      "n": 36,
+      "memoriesAtCheckpoints": [7, 18, 20, 20],
+      "meanContextTokens": 31
+    },
+    {
+      "strategy": "recency@30",
+      "overall": 0.8611,
+      "n": 36,
+      "memoriesAtCheckpoints": [7, 18, 30, 30],
+      "meanContextTokens": 39
+    },
+    {
+      "strategy": "recency@45",
+      "overall": 0.9444,
+      "n": 36,
+      "memoriesAtCheckpoints": [7, 18, 30, 45],
+      "meanContextTokens": 46
+    },
+    {
+      "strategy": "consolidate@10",
+      "overall": 0.5278,
+      "n": 36,
+      "memoriesAtCheckpoints": [7, 10, 10, 10],
+      "meanContextTokens": 17
+    },
+    {
+      "strategy": "consolidate@20",
+      "overall": 0.8333,
+      "n": 36,
+      "memoriesAtCheckpoints": [7, 16, 20, 20],
+      "meanContextTokens": 54
+    },
+    {
+      "strategy": "consolidate@30",
+      "overall": 0.9444,
+      "n": 36,
+      "memoriesAtCheckpoints": [7, 16, 22, 30],
+      "meanContextTokens": 91
+    },
+    {
+      "strategy": "consolidate@45",
+      "overall": 0.9722,
+      "n": 36,
+      "memoriesAtCheckpoints": [7, 16, 22, 33],
+      "meanContextTokens": 99
+    }
+  ],
+  "keep_all_by_type": {
+    "current": {
+      "n": 12,
+      "correct": 11,
+      "accuracy": 0.9166666666666666
+    },
+    "abstain": {
+      "n": 8,
+      "correct": 8,
+      "accuracy": 1
+    },
+    "provenance": {
+      "n": 4,
+      "correct": 1,
+      "accuracy": 0.25
+    },
+    "corrected": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1
+    },
+    "habit": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.6666666666666666
+    },
+    "one_off_keep": {
+      "n": 3,
+      "correct": 0,
+      "accuracy": 0
+    },
+    "as_of": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1
+    }
+  },
+  "known_failures": [
+    "one_off_keep 0/3: important one-offs decay below retrieval floor by month ~9 (unchanged from documented run)",
+    "provenance 1/4: source-conversation answers weak (one ERROR empty answer in raw results)",
+    "habit 2/3 (documented run: 1.00 \u2014 moved, small-n noise)",
+    "corrected improved to 3/3 and as_of to 3/3 vs documented 0.67 each (small-n, treat as noise until re-run)"
+  ],
+  "raw_file": "longitudinal-seed7-raw/seed7-sweep.json"
+}

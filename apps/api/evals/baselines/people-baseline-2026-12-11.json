@@ -1,0 +1,21 @@
+{
+  "name": "people-baseline-2026-12-11",
+  "ran_at": "2026-12-11T07:40:57.166Z",
+  "config": {
+    "git_sha": "f4cda8a",
+    "git_dirty": true,
+    "source_hash": "5fc03f17538e",
+    "skills_enabled": true,
+    "extractor_model": "anthropic/claude-haiku-5.5",
+    "embedding_model": "openrouter:openai/text-embedding-3-small:1024",
+    "suite": "people",
+    "filter": null,
+    "repeats": 1
+  },
+  "counts": {
+    "passed": 87,
+    "failed": 167,
+    "errors": 0,
+    "total": 254
+  }
+}
